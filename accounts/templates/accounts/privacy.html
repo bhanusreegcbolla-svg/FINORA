@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn how FINORA handles personal and financial information.">
+
+    <title>Privacy Policy | FINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* HEADER */
+
+        header {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 8%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 1px;
+        }
+
+        .brand-name span {
+            color: var(--green);
+        }
+
+        .header-link {
+            text-decoration: none;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .header-link:hover {
+            color: var(--green);
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DOCUMENT */
+
+        .document {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 45px;
+            box-shadow: 0 8px 30px rgba(24,49,83,0.04);
+        }
+
+        .intro {
+            background: #F1F6FA;
+            border-left: 4px solid var(--green);
+            padding: 17px 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+
+        .section ul {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+
+        .section li {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 6px;
+        }
+
+        /* PRIVACY HIGHLIGHT */
+
+        .privacy-notice {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            padding: 18px;
+            border-radius: 7px;
+            margin-top: 25px;
+        }
+
+        .privacy-notice h3 {
+            color: #166534;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .privacy-notice p {
+            color: #3F6950;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* DOCUMENT FOOTER */
+
+        .document-footer {
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            padding-top: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .document-footer p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .document-footer a {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .document {
+                padding: 25px 20px;
+            }
+
+            .document-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="welcome.html" class="brand">
+
+            <img src="finora-logo.png" alt="FINORA Logo">
+
+            <div class="brand-name">
+                FIN<span>ORA</span>
+            </div>
+
+        </a>
+
+        <a href="signup.html" class="header-link">
+            Back to Create Account
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <h1>Privacy Policy</h1>
+
+            <p>
+                Your financial information deserves careful handling.
+                Learn how FINORA collects, uses and manages your information.
+            </p>
+
+        </div>
+
+
+        <article class="document">
+
+            <div class="intro">
+
+                At FINORA, privacy is an important part of the
+                personal finance experience. This Privacy Policy
+                describes the categories of information that may
+                be collected, how that information may be used,
+                and the choices available to users.
+
+            </div>
+
+
+            <!-- 1 -->
+
+            <section class="section">
+
+                <h2>1. Information We Collect</h2>
+
+                <p>
+                    To provide personal finance management features,
+                    FINORA may collect the following categories of information:
+                </p>
+
+                <ul>
+                    <li><strong>Account information:</strong> Name, email address, mobile number and authentication details.</li>
+
+                    <li><strong>Financial information:</strong> Income, expenses, savings, loans, EMIs, credit card information and financial goals.</li>
+
+                    <li><strong>Uploaded documents:</strong> Bank statements and other financial documents submitted by users.</li>
+
+                    <li><strong>Transaction information:</strong> Transaction dates, descriptions, amounts and categories extracted from submitted statements.</li>
+
+                    <li><strong>Technical information:</strong> Information such as browser type, device details and activity logs where collected.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- 2 -->
+
+            <section class="section">
+
+                <h2>2. How We Use Your Information</h2>
+
+                <p>
+                    Information may be used to operate and improve
+                    FINORA's personal finance features.
+                </p>
+
+                <ul>
+                    <li>Create and manage user accounts.</li>
+                    <li>Organize and categorize financial transactions.</li>
+                    <li>Analyze income, expenses and spending patterns.</li>
+                    <li>Generate budgets and savings suggestions.</li>
+                    <li>Track loans, EMIs and financial goals.</li>
+                    <li>Provide financial summaries and reports.</li>
+                    <li>Send account-related notifications where enabled.</li>
+                    <li>Maintain and improve platform functionality.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- 3 -->
+
+            <section class="section">
+
+                <h2>3. Uploaded Financial Documents</h2>
+
+                <p>
+                    Users may upload bank statements and other financial
+                    documents for analysis.
+                </p>
+
+                <p>
+                    These documents may contain sensitive details,
+                    including account-related information and transaction
+                    histories.
+                </p>
+
+                <ul>
+                    <li>Only upload documents you are authorized to share.</li>
+                    <li>Review extracted information for accuracy.</li>
+                    <li>Avoid sharing unnecessary sensitive information.</li>
+                    <li>Use available account and document controls to manage submitted information.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- 4 -->
+
+            <section class="section">
+
+                <h2>4. Data Storage and Security</h2>
+
+                <p>
+                    FINORA is intended to handle personal and financial
+                    information responsibly. Appropriate technical and
+                    organizational safeguards should be implemented to
+                    protect stored information against unauthorized access,
+                    alteration, disclosure or loss.
+                </p>
+
+                <p>
+                    Actual safeguards, including encryption, access
+                    restrictions, backups and secure authentication,
+                    depend on the implemented system configuration.
+                </p>
+
+            </section>
+
+
+            <!-- 5 -->
+
+            <section class="section">
+
+                <h2>5. Sharing of Information</h2>
+
+                <p>
+                    FINORA should not share personal or financial
+                    information with unrelated third parties for their
+                    independent marketing purposes without an appropriate
+                    legal basis or user consent where required.
+                </p>
+
+                <p>
+                    Information may be processed by service providers
+                    supporting platform functions, such as authentication,
+                    email delivery, hosting or other services, subject to
+                    applicable safeguards and requirements.
+                </p>
+
+                <p>
+                    Information may also be disclosed where required
+                    by applicable law or a valid legal request.
+                </p>
+
+            </section>
+
+
+            <!-- 6 -->
+
+            <section class="section">
+
+                <h2>6. Google Authentication</h2>
+
+                <p>
+                    If Google authentication is enabled, users may choose
+                    to sign in using their Google account.
+                </p>
+
+                <p>
+                    The information received through Google authentication
+                    depends on the permissions requested and granted by
+                    the user. Google's own privacy policy also applies
+                    to its services.
+                </p>
+
+            </section>
+
+
+            <!-- 7 -->
+
+            <section class="section">
+
+                <h2>7. Data Retention</h2>
+
+                <p>
+                    Personal and financial information should be retained
+                    only for as long as necessary for the purposes for
+                    which it was collected, subject to applicable legal
+                    and operational requirements.
+                </p>
+
+                <p>
+                    Retention periods and deletion procedures should be
+                    defined and implemented by the platform.
+                </p>
+
+            </section>
+
+
+            <!-- 8 -->
+
+            <section class="section">
+
+                <h2>8. Your Privacy Rights and Choices</h2>
+
+                <p>
+                    Subject to applicable law, users may have rights
+                    concerning their personal information, including:
+                </p>
+
+                <ul>
+                    <li>Request access to personal information.</li>
+                    <li>Request correction of inaccurate information.</li>
+                    <li>Request deletion where legally applicable.</li>
+                    <li>Withdraw consent where processing relies on consent.</li>
+                    <li>Request information about how their data is handled.</li>
+                    <li>Raise concerns about privacy or data processing.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- 9 -->
+
+            <section class="section">
+
+                <h2>9. Cookies and Technical Information</h2>
+
+                <p>
+                    FINORA may use cookies or similar technologies
+                    for session management, user preferences and
+                    platform functionality.
+                </p>
+
+                <p>
+                    The actual cookies and tracking technologies
+                    used should be disclosed according to the
+                    implemented configuration.
+                </p>
+
+            </section>
+
+
+            <!-- 10 -->
+
+            <section class="section">
+
+                <h2>10. Children's Privacy</h2>
+
+                <p>
+                    FINORA is not intended to collect personal
+                    information from children in violation of
+                    applicable laws. Where required, appropriate
+                    age-related safeguards and consent procedures
+                    should be implemented.
+                </p>
+
+            </section>
+
+
+            <!-- 11 -->
+
+            <section class="section">
+
+                <h2>11. Changes to This Privacy Policy</h2>
+
+                <p>
+                    This Privacy Policy may be updated when FINORA
+                    introduces new features, changes its data practices
+                    or needs to reflect applicable legal requirements.
+                </p>
+
+                <p>
+                    Material changes should be communicated through
+                    an appropriate platform notification or other
+                    suitable communication method.
+                </p>
+
+            </section>
+
+
+            <!-- 12 -->
+
+            <section class="section">
+
+                <h2>12. Contact and Privacy Requests</h2>
+
+                <p>
+                    Users should be provided with an official contact
+                    channel to submit privacy questions, data requests
+                    or complaints.
+                </p>
+
+                <p>
+                    FINORA's contact details and privacy-request
+                    procedure will be published when the official
+                    support channel is established.
+                </p>
+
+            </section>
+
+
+            <!-- PRIVACY NOTICE -->
+
+            <div class="privacy-notice">
+
+                <h3>Your Financial Privacy Matters</h3>
+
+                <p>
+                    Financial information is sensitive. Before uploading
+                    bank statements or entering financial details, review
+                    the platform's actual data-handling practices and
+                    available security controls. Do not assume that a
+                    feature or protection is available until it has
+                    been implemented and verified.
+                </p>
+
+            </div>
+
+
+            <!-- DOCUMENT FOOTER -->
+
+            <div class="document-footer">
+
+                <p>
+                    FINORA | Personal Finance Intelligence Platform
+                </p>
+
+                <a href="terms.html">
+                    Read Terms & Conditions →
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <footer>
+        © 2026 FINORA. All rights reserved.
+    </footer>
+
+</body>
+
+</html>

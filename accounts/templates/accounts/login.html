@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your FINORA personal finance account.">
+
+    <title>Sign In | FINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #DCE4ED;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 560px;
+
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow: 0 18px 50px rgba(24, 49, 83, 0.09);
+
+            animation: appear 0.6s ease;
+        }
+
+        /* BRAND PANEL */
+
+        .brand-panel {
+            background: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+        }
+
+        .brand-panel::before {
+            width: 330px;
+            height: 330px;
+            top: -170px;
+            right: -160px;
+        }
+
+        .brand-panel::after {
+            width: 270px;
+            height: 270px;
+            bottom: -140px;
+            left: -130px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            width: 115px;
+            height: 115px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .brand-name {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .brand-name span {
+            color: #86D9A8;
+        }
+
+        .brand-tagline {
+            color: #D6E4F0;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .divider {
+            width: 42px;
+            height: 3px;
+            background: #86D9A8;
+            border-radius: 5px;
+            margin: 25px auto;
+        }
+
+        .brand-message {
+            color: white;
+            font-size: 23px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .brand-description {
+            color: #D6E4F0;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h1 {
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+
+            border: 1px solid var(--border);
+            border-radius: 6px;
+
+            background: white;
+            outline: none;
+
+            color: var(--text);
+            font-size: 12px;
+
+            transition: 0.25s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(36,75,112,0.08);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #A0AAB8;
+        }
+
+        .input-wrapper input.invalid {
+            border-color: var(--danger);
+        }
+
+        /* PASSWORD */
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            border: none;
+            background: none;
+            color: var(--blue);
+
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* FIELD ERRORS */
+
+        .field-error {
+            display: none;
+            color: var(--danger);
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        /* REMEMBER ME */
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 4px 0 24px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: var(--green);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* SIGN IN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 46px;
+
+            background: var(--blue);
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* GOOGLE DIVIDER */
+
+        .google-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: #94A3B8;
+            font-size: 10px;
+        }
+
+        .google-divider::before,
+        .google-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #E2E8F0;
+        }
+
+        /* GOOGLE BUTTON */
+
+        .google-btn {
+            width: 100%;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .google-btn:hover {
+            background: #F8FAFC;
+            border-color: #94A3B8;
+        }
+
+        .google-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* GENERAL MESSAGE */
+
+        .form-message {
+            display: none;
+            font-size: 11px;
+            line-height: 1.6;
+            padding: 10px 12px;
+            margin-top: 12px;
+            border-radius: 5px;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .form-message.info {
+            display: block;
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        /* SIGNUP LINK */
+
+        .signup-link {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 25px;
+        }
+
+        .signup-link a {
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            font-size: 11px;
+            color: #94A3B8;
+            text-decoration: none;
+            margin-top: 18px;
+        }
+
+        .back-link:hover {
+            color: var(--blue);
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .login-wrapper {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 22px;
+            }
+
+            .brand-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .brand-name {
+                font-size: 27px;
+            }
+
+            .brand-tagline,
+            .divider,
+            .brand-message,
+            .brand-description {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .form-panel {
+                padding: 30px 22px;
+            }
+
+            .form-heading h1 {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- LEFT BRAND PANEL -->
+
+        <section class="brand-panel">
+
+            <div class="brand-content">
+
+                <img src="finora-logo.png"
+                     alt="FINORA Logo"
+                     class="brand-logo">
+
+                <div class="brand-name">
+                    FIN<span>ORA</span>
+                </div>
+
+                <div class="brand-tagline">
+                    PERSONAL FINANCE INTELLIGENCE
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="brand-message">
+                    Your Money.<br>
+                    Your Goals.<br>
+                    Your Future.
+                </div>
+
+                <p class="brand-description">
+                    Understand your finances.
+                    Make informed decisions.
+                    Build a better financial future.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Sign in to continue your financial journey with FINORA.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm" novalidate>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email address"
+                               autocomplete="username"
+                               maxlength="254"
+                               required>
+
+                    </div>
+
+                    <div class="field-error" id="emailError">
+                        Please enter a valid email address.
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="password-input"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                    <div class="field-error" id="passwordError">
+                        Please enter your password.
+                    </div>
+
+                    <div class="field-error" id="capsWarning">
+                        Caps Lock is ON.
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER AND FORGOT PASSWORD -->
+
+                <div class="form-options">
+
+                    <label class="remember">
+
+                        <input type="checkbox" id="rememberMe">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="forgot-password.html" class="forgot-link">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- SIGN IN BUTTON -->
+
+                <button type="submit"
+                        class="login-btn"
+                        id="loginButton">
+
+                    SIGN IN
+
+                </button>
+
+
+                <!-- GOOGLE DIVIDER -->
+
+                <div class="google-divider">
+                    OR
+                </div>
+
+
+                <!-- GOOGLE SIGN IN -->
+
+                <button type="button"
+                        class="google-btn"
+                        id="googleLogin">
+
+                    <svg width="18" height="18"
+                         viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path fill="#EA4335"
+                              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.01 13.22l7.98 6.19C12.88 13.72 18.02 9.5 24 9.5z"/>
+
+                        <path fill="#4285F4"
+                              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.72 7.18l7.98 6.19c4.66-4.3 7.78-10.62 7.78-17.84z"/>
+
+                        <path fill="#FBBC05"
+                              d="M10.99 28.59A14.4 14.4 0 0 1 10.2 24c0-1.59.28-3.12.79-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.58 10.78l8.41-6.19z"/>
+
+                        <path fill="#34A853"
+                              d="M24 48c6.47 0 11.9-2.13 15.87-5.61l-7.98-6.19c-2.22 1.49-5.05 2.38-7.89 2.38-5.98 0-11.12-4.22-13.01-9.91l-8.41 6.19C6.51 43.62 14.62 48 24 48z"/>
+
+                    </svg>
+
+                    Continue with Google
+
+                </button>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <div class="form-message"
+                     id="formMessage"
+                     role="alert"
+                     aria-live="polite"></div>
+
+            </form>
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <div class="signup-link">
+
+                Don't have an account?
+
+                <a href="signup.html">
+                    Create Account
+                </a>
+
+            </div>
+
+
+            <!-- BACK -->
+
+            <a href="welcome.html" class="back-link">
+                ← Back to Welcome Page
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+
+        const loginButton = document.getElementById("loginButton");
+        const googleButton = document.getElementById("googleLogin");
+
+        const formMessage = document.getElementById("formMessage");
+
+
+        // SHOW / HIDE PASSWORD
+
+        document.getElementById("togglePassword")
+            .addEventListener("click", function () {
+
+                const hidden = password.type === "password";
+
+                password.type = hidden ? "text" : "password";
+
+                this.textContent = hidden ? "Hide" : "Show";
+
+            });
+
+
+        // CAPS LOCK WARNING
+
+        password.addEventListener("keyup", function(event) {
+
+            const capsWarning = document.getElementById("capsWarning");
+
+            if (event.getModifierState("CapsLock")) {
+                capsWarning.classList.add("show");
+            } else {
+                capsWarning.classList.remove("show");
+            }
+
+        });
+
+
+        // CLEAR ERRORS
+
+        function clearErrors() {
+
+            document.querySelectorAll(".field-error").forEach(error => {
+                error.classList.remove("show");
+            });
+
+            document.querySelectorAll(".input-wrapper input").forEach(input => {
+                input.classList.remove("invalid");
+            });
+
+            formMessage.className = "form-message";
+            formMessage.textContent = "";
+
+        }
+
+
+        // LOGIN VALIDATION
+
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            clearErrors();
+
+            let valid = true;
+
+            const emailValue = email.value.trim();
+            const passwordValue = password.value;
+
+
+            // EMAIL VALIDATION
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+
+                email.classList.add("invalid");
+
+                document.getElementById("emailError")
+                    .classList.add("show");
+
+                valid = false;
+
+            }
+
+
+            // PASSWORD VALIDATION
+
+            if (!passwordValue) {
+
+                password.classList.add("invalid");
+
+                document.getElementById("passwordError")
+                    .classList.add("show");
+
+                valid = false;
+
+            }
+
+
+            if (!valid) {
+
+                formMessage.textContent =
+                    "Please check your email and password.";
+
+                formMessage.className = "form-message error";
+
+                return;
+
+            }
+
+
+            /*
+                FRONTEND ONLY.
+
+                Actual authentication will be connected
+                through Django authentication.
+            */
+
+            loginButton.disabled = true;
+            loginButton.textContent = "PLEASE WAIT...";
+
+            setTimeout(function() {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "SIGN IN";
+
+                formMessage.textContent =
+                    "Login validation successful. Django authentication is not connected yet.";
+
+                formMessage.className = "form-message info";
+
+            }, 800);
+
+        });
+
+
+        // GOOGLE SIGN IN
+
+        googleButton.addEventListener("click", function() {
+
+            formMessage.textContent =
+                "Google Sign In will be available after Google OAuth integration.";
+
+            formMessage.className = "form-message info";
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>

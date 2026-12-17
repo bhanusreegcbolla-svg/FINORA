@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINORA | Welcome</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --blue: #244B70;
+            --blue-light: #35688F;
+            --green: #2E9B69;
+            --dark: #183153;
+            --text: #64748B;
+            --border: #E2E8F0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 20px;
+
+            background:
+                radial-gradient(circle at 12% 15%, #EAF2FA 0%, transparent 30%),
+                radial-gradient(circle at 90% 85%, #EDF7F1 0%, transparent 30%),
+                #F8FAFC;
+
+            position: relative;
+        }
+
+        /* BACKGROUND FINANCIAL SYMBOLS */
+
+        .symbol {
+            position: absolute;
+            z-index: 0;
+
+            color: #244B70;
+            opacity: 0.10;
+
+            font-weight: 700;
+            pointer-events: none;
+
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .symbol-one {
+            top: 17%;
+            left: 12%;
+            font-size: 45px;
+        }
+
+        .symbol-two {
+            top: 23%;
+            right: 13%;
+            font-size: 35px;
+            animation-delay: 1s;
+        }
+
+        .symbol-three {
+            bottom: 19%;
+            left: 15%;
+            font-size: 40px;
+            animation-delay: 2s;
+        }
+
+        .symbol-four {
+            bottom: 17%;
+            right: 14%;
+            font-size: 42px;
+            animation-delay: 1.5s;
+        }
+
+        .symbol-five {
+            top: 48%;
+            right: 5%;
+            font-size: 25px;
+            color: var(--green);
+            animation-delay: 2.5s;
+        }
+
+        .symbol-six {
+            top: 48%;
+            left: 5%;
+            font-size: 25px;
+            color: var(--green);
+            animation-delay: 0.5s;
+        }
+
+        /* BACKGROUND GROWTH LINE */
+
+        .growth-line {
+            position: absolute;
+            width: 190px;
+            height: 90px;
+            bottom: 7%;
+            right: 5%;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .growth-line svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .growth-line path {
+            stroke-dasharray: 350;
+            stroke-dashoffset: 350;
+            animation: drawLine 4s ease forwards infinite;
+        }
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+
+            margin-bottom: 42px;
+
+            position: relative;
+            z-index: 2;
+
+            animation: brandAppear 1s ease both;
+        }
+
+        .brand img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .brand-name {
+            font-size: 45px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--dark);
+        }
+
+        .brand-name span {
+            color: var(--green);
+        }
+
+        .brand-tagline {
+            color: #64748B;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .brand-line {
+            width: 42px;
+            height: 3px;
+            background: var(--green);
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        /* MAIN CARD */
+
+        .container {
+            position: relative;
+            z-index: 2;
+
+            width: 1000px;
+            max-width: 100%;
+            min-height: 490px;
+
+            display: flex;
+
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+
+            border: 1px solid var(--border);
+
+            box-shadow:
+                0 20px 55px rgba(24, 49, 83, 0.09),
+                0 3px 10px rgba(24, 49, 83, 0.03);
+
+            animation: cardAppear 1s ease both;
+        }
+
+        /* SLIDING PANEL */
+
+        .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 50%;
+            height: 100%;
+
+            background: linear-gradient(
+                145deg,
+                #35688F,
+                #244B70
+            );
+
+            transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .container.create-active .slider {
+            transform: translateX(100%);
+        }
+
+        /* SLIDER DECORATIVE CIRCLES */
+
+        .slider::before {
+            content: "";
+            position: absolute;
+
+            width: 310px;
+            height: 310px;
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+
+            top: -140px;
+            right: -120px;
+
+            animation: rotateCircle 18s linear infinite;
+        }
+
+        .slider::after {
+            content: "";
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+
+            bottom: -100px;
+            left: -80px;
+
+            animation: rotateCircle 15s linear infinite reverse;
+        }
+
+        /* PANELS */
+
+        .panel {
+            position: relative;
+            z-index: 2;
+
+            width: 50%;
+            min-height: 490px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 45px 40px;
+            cursor: pointer;
+        }
+
+        .panel h1 {
+            font-size: 34px;
+            font-weight: 700;
+
+            color: var(--dark);
+            margin-bottom: 18px;
+
+            transition: color 0.4s ease;
+        }
+
+        .panel p {
+            font-size: 15px;
+            line-height: 1.8;
+
+            color: var(--text);
+
+            max-width: 330px;
+            margin-bottom: 35px;
+
+            transition: color 0.4s ease;
+        }
+
+        /* SMALL ICON */
+
+        .panel-icon {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 16px;
+
+            background: #EDF4FA;
+            color: var(--blue);
+
+            font-size: 27px;
+            margin-bottom: 25px;
+
+            transition: all 0.45s ease;
+        }
+
+        .container:not(.create-active) .signin .panel-icon,
+        .container.create-active .signup .panel-icon {
+            background: rgba(255,255,255,0.15);
+            color: #FFFFFF;
+        }
+
+        /* ACTIVE TEXT */
+
+        .container:not(.create-active) .signin h1,
+        .container:not(.create-active) .signin p,
+        .container.create-active .signup h1,
+        .container.create-active .signup p {
+            color: #FFFFFF;
+        }
+
+        /* BUTTON */
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            min-width: 195px;
+            padding: 15px 28px;
+
+            background: var(--green);
+            color: #FFFFFF;
+
+            border: 1px solid var(--green);
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #237D54;
+            border-color: #237D54;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 18px rgba(46,155,105,0.2);
+        }
+
+        .arrow {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .action-btn:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* INACTIVE BUTTON */
+
+        .container:not(.create-active) .signup .action-btn,
+        .container.create-active .signin .action-btn {
+            background: transparent;
+            border: 1px solid #CBD5E1;
+            color: #475569;
+        }
+
+        .container:not(.create-active) .signup .action-btn:hover,
+        .container.create-active .signin .action-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #FFFFFF;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            position: relative;
+            z-index: 2;
+
+            margin-top: 30px;
+
+            color: #94A3B8;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .footer span {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-17px);
+            }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes rotateCircle {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes brandAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes drawLine {
+            0% {
+                stroke-dashoffset: 350;
+            }
+
+            70%, 100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 25px 15px;
+                overflow-y: auto;
+            }
+
+            .symbol,
+            .growth-line {
+                display: none;
+            }
+
+            .brand {
+                gap: 12px;
+                margin-bottom: 30px;
+            }
+
+            .brand img {
+                width: 75px;
+                height: 75px;
+            }
+
+            .brand-name {
+                font-size: 30px;
+            }
+
+            .brand-tagline {
+                font-size: 9px;
+            }
+
+            .container {
+                flex-direction: column;
+                min-height: auto;
+                border-radius: 14px;
+            }
+
+            .slider {
+                width: 100%;
+                height: 50%;
+                transform: translateY(0);
+            }
+
+            .container.create-active .slider {
+                transform: translateY(100%);
+            }
+
+            .panel {
+                width: 100%;
+                min-height: 235px;
+                padding: 25px 20px;
+            }
+
+            .panel h1 {
+                font-size: 26px;
+                margin-bottom: 12px;
+            }
+
+            .panel p {
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+
+            .panel-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .action-btn {
+                padding: 13px 22px;
+            }
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- FLOATING FINANCIAL SYMBOLS -->
+
+    <div class="symbol symbol-one">₹</div>
+    <div class="symbol symbol-two">%</div>
+    <div class="symbol symbol-three">$</div>
+    <div class="symbol symbol-four">↗</div>
+    <div class="symbol symbol-five">+</div>
+    <div class="symbol symbol-six">%</div>
+
+
+    <!-- ANIMATED GROWTH LINE -->
+
+    <div class="growth-line">
+
+        <svg viewBox="0 0 190 90" fill="none">
+
+            <path
+                d="M5 75 L40 60 L65 66 L95 35 L125 45 L160 12 L185 18"
+                stroke="#2E9B69"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+
+        </svg>
+
+    </div>
+
+
+    <!-- FINORA BRAND -->
+
+    <div class="brand">
+
+        <img src="finora-logo.png" alt="FINORA Logo">
+
+        <div>
+
+            <div class="brand-name">
+                FIN<span>ORA</span>
+            </div>
+
+            <div class="brand-tagline">
+                PERSONAL FINANCE INTELLIGENCE
+            </div>
+
+            <div class="brand-line"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="container" id="container">
+
+        <div class="slider"></div>
+
+
+        <!-- SIGN IN PANEL -->
+
+        <div class="panel signin">
+
+            <div class="panel-icon">↗</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Already have a FINORA account?
+                Sign in to continue your financial journey.
+            </p>
+
+            <a href="login.html" class="action-btn">
+                SIGN IN <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+
+        <!-- CREATE ACCOUNT PANEL -->
+
+        <div class="panel signup">
+
+            <div class="panel-icon">＋</div>
+
+            <h1>New to FINORA?</h1>
+
+            <p>
+                Create your account and take the first step
+                towards managing your finances.
+            </p>
+
+            <a href="signup.html" class="action-btn">
+                CREATE ACCOUNT <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Your Money. Your Goals. <span>Your Future.</span>
+    </div>
+
+
+    <!-- SLIDING INTERACTION -->
+
+    <script>
+
+        const container = document.getElementById("container");
+
+        const signinPanel = document.querySelector(".signin");
+        const signupPanel = document.querySelector(".signup");
+
+        signinPanel.addEventListener("click", function(event) {
+
+            if (event.target.closest("a")) return;
+
+            container.classList.remove("create-active");
+
+        });
+
+        signupPanel.addEventListener("click", function(event) {
+
+            if (event.target.closest("a")) return;
+
+            container.classList.add("create-active");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
