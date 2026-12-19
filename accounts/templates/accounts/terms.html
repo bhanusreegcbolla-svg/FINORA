@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -249,21 +249,21 @@
 
     <header>
 
-        <a href="welcome.html" class="brand">
+    <a href="{% url 'welcome' %}" class="brand">
 
-            <img src="finora-logo.png" alt="FINORA Logo">
+        <img src="{% static 'images/finora-logo.png' %}" alt="FINORA Logo">
 
-            <div class="brand-name">
-                FIN<span>ORA</span>
-            </div>
+        <div class="brand-name">
+            FIN<span>ORA</span>
+        </div>
 
-        </a>
+    </a>
 
-        <a href="signup.html" class="header-link">
-            Back to Create Account
-        </a>
+    <a href="{% url 'signup' %}" class="header-link">
+        Back to Create Account
+    </a>
 
-    </header>
+</header>
 
 
     <!-- MAIN CONTENT -->
@@ -557,9 +557,9 @@
 
                 <p>FINORA | Personal Finance Intelligence Platform</p>
 
-                <a href="privacy.html">
-                    Read Privacy Policy →
-                </a>
+                <a href="{% url 'privacy' %}">
+    Read Privacy Policy →
+</a>
 
             </div>
 

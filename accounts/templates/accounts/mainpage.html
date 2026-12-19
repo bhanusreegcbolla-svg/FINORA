@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINORA | Main Page</title>
+</head>
+
+<body>
+
+    <h1>Welcome to FINORA!</h1>
+
+    <p>Your Money. Your Goals. Your Future.</p>
+
+    <h3>Hello, {{ request.user.first_name }}!</h3>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -578,9 +578,9 @@
 
             <div class="brand-content">
 
-                <img src="finora-logo.png"
-                     alt="FINORA Logo"
-                     class="brand-logo">
+               <img src="{% static 'images/finora-logo.png' %}"
+     alt="FINORA Logo"
+     class="brand-logo">
 
                 <div class="brand-name">
                     FIN<span>ORA</span>
@@ -616,29 +616,40 @@
                 <h1>Create Account</h1>
                 <p>Enter your details to get started with FINORA.</p>
             </div>
+            {% if errors %}
+    <div class="form-message error" style="display: block;">
+        <ul style="padding-left: 18px;">
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
 
+            <form id="signupForm" method="POST" action="{% url 'signup' %}" novalidate>
 
-            <form id="signupForm" novalidate>
+    {% csrf_token %}
 
                 <div class="form-grid">
 
                     <!-- FULL NAME -->
 
                     <div class="input-group">
-                        <label for="fullname">Full Name *</label>
+    <label for="fullname">Full Name *</label>
 
-                        <input type="text"
-                               id="fullname"
-                               name="fullname"
-                               placeholder="Enter your full name"
-                               autocomplete="name"
-                               maxlength="100"
-                               required>
+    <input type="text"
+           id="fullname"
+           name="fullname"
+           value="{{ fullname|default:'' }}"
+           placeholder="Enter your full name"
+           autocomplete="name"
+           maxlength="100"
+           required>
 
-                        <div class="field-error" id="nameError">
-                            Enter your full name.
-                        </div>
-                    </div>
+    <div class="field-error" id="nameError">
+        Enter your full name.
+    </div>
+</div>
 
 
                     <!-- EMAIL -->
@@ -649,6 +660,7 @@
                         <input type="email"
                                id="email"
                                name="email"
+                               value="{{ email|default:'' }}"
                                placeholder="Enter your email"
                                autocomplete="email"
                                maxlength="254"
@@ -666,13 +678,14 @@
                         <label for="mobile">Mobile Number *</label>
 
                         <input type="tel"
-                               id="mobile"
-                               name="mobile"
-                               placeholder="10-digit mobile number"
-                               inputmode="numeric"
-                               autocomplete="tel"
-                               maxlength="10"
-                               required>
+       id="mobile"
+       name="mobile"
+       value="{{ mobile|default:'' }}"
+       placeholder="10-digit mobile number"
+       inputmode="numeric"
+       autocomplete="tel"
+       maxlength="10"
+       required>
 
                         <div class="field-error" id="mobileError">
                             Enter a valid 10-digit mobile number.
@@ -765,14 +778,19 @@
 
                 <label class="terms">
 
-                    <input type="checkbox" id="terms">
+                    <input
+    type="checkbox"
+    id="terms"
+    name="terms"
+    value="accepted"
+>
 
                     <span>
-                        I agree to FINORA's
-                        <a href="terms.html" target="_blank">Terms and Conditions</a>
-                        and
-                        <a href="privacy.html" target="_blank">Privacy Policy</a>.
-                    </span>
+    I agree to FINORA's
+    <a href="{% url 'terms' %}" target="_blank">Terms and Conditions</a>
+    and
+    <a href="{% url 'privacy' %}" target="_blank">Privacy Policy</a>.
+</span>
 
                 </label>
 
@@ -841,16 +859,15 @@
             <!-- SIGN IN -->
 
             <div class="login-link">
-                Already have an account?
-                <a href="login.html">Sign In</a>
-            </div>
+    Already have an account?
+    <a href="{% url 'login' %}">Sign In</a>
+</div>
 
+<!-- BACK -->
 
-            <!-- BACK -->
-
-            <a href="welcome.html" class="back-link">
-                ← Back to Welcome Page
-            </a>
+<a href="{% url 'welcome' %}" class="back-link">
+    ← Back to Welcome Page
+</a>
 
         </section>
 
@@ -990,113 +1007,81 @@
         }
 
 
-        // VALIDATE FORM
+       // FORM SUBMISSION
 
-        form.addEventListener("submit", function (event) {
+form.addEventListener("submit", function (event) {
 
-            event.preventDefault();
+    clearErrors();
 
-            clearErrors();
+    let valid = true;
 
-            let valid = true;
+    const nameValue = fullname.value.trim();
+    const emailValue = email.value.trim();
+    const mobileValue = mobile.value.trim();
 
-            const nameValue = fullname.value.trim();
-            const emailValue = email.value.trim();
-            const mobileValue = mobile.value.trim();
+    const passwordValue = password.value;
+    const confirmValue = confirmPassword.value;
 
-            const passwordValue = password.value;
-            const confirmValue = confirmPassword.value;
+    const strongEnough =
+        passwordValue.length >= 8 &&
+        /[A-Z]/.test(passwordValue) &&
+        /\d/.test(passwordValue) &&
+        /[^A-Za-z0-9]/.test(passwordValue);
 
-            const strongEnough =
-                passwordValue.length >= 8 &&
-                /[A-Z]/.test(passwordValue) &&
-                /\d/.test(passwordValue) &&
-                /[^A-Za-z0-9]/.test(passwordValue);
+    if (nameValue.length < 2) {
+        showError(fullname, "nameError");
+        valid = false;
+    }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+        showError(email, "emailError");
+        valid = false;
+    }
 
-            if (nameValue.length < 2) {
-                showError(fullname, "nameError");
-                valid = false;
-            }
+    if (!/^[6-9]\d{9}$/.test(mobileValue)) {
+        showError(mobile, "mobileError");
+        valid = false;
+    }
 
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-                showError(email, "emailError");
-                valid = false;
-            }
+    if (!strongEnough) {
+        showError(password, "passwordError");
+        valid = false;
+    }
 
-            if (!/^[6-9]\d{9}$/.test(mobileValue)) {
-                showError(mobile, "mobileError");
-                valid = false;
-            }
+    if (!confirmValue || passwordValue !== confirmValue) {
+        showError(confirmPassword, "confirmError");
+        valid = false;
+    }
 
-            if (!strongEnough) {
-                showError(password, "passwordError");
-                valid = false;
-            }
+    if (!terms.checked) {
+        document.getElementById("termsError").classList.add("show");
+        valid = false;
+    }
 
-            if (!confirmValue || passwordValue !== confirmValue) {
-                showError(confirmPassword, "confirmError");
-                valid = false;
-            }
+    // Stop submission if any field is invalid
+    if (!valid) {
+        event.preventDefault();
+        return;
+    }
 
-            if (!terms.checked) {
-                document.getElementById("termsError").classList.add("show");
-                valid = false;
-            }
+    // Allow Django to process valid registration
+    signupButton.disabled = true;
+    signupButton.textContent = "PLEASE WAIT...";
 
-
-            if (!valid) {
-
-                formMessage.textContent =
-                    "Please correct the highlighted details.";
-
-                formMessage.className = "form-message error";
-
-                return;
-
-            }
+});
 
 
-            /*
-                FRONTEND VALIDATION ONLY.
+// GOOGLE AUTHENTICATION PLACEHOLDER
 
-                Real account creation will be handled
-                through Django and MySQL.
-            */
+googleButton.addEventListener("click", function () {
 
-            signupButton.disabled = true;
-            signupButton.textContent = "PLEASE WAIT...";
+    formMessage.textContent =
+        "Google signup will be available after Google OAuth integration.";
 
-            setTimeout(() => {
+    formMessage.className = "form-message info";
 
-                signupButton.disabled = false;
-                signupButton.textContent = "CREATE ACCOUNT";
-
-                formMessage.textContent =
-                    "Validation successful. Backend registration is not connected yet.";
-
-                formMessage.className = "form-message info";
-
-            }, 800);
-
-        });
-
-
-        // GOOGLE AUTHENTICATION PLACEHOLDER
-
-        googleButton.addEventListener("click", function () {
-
-            formMessage.textContent =
-                "Google signup will be available after Google OAuth integration.";
-
-            formMessage.className = "form-message info";
-
-        });
-
-
-    </script>
-
+});
+      </script>
 </body>
 
 </html>
-```

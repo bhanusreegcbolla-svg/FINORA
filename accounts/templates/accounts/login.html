@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-
         :root {
             --navy: #183153;
             --blue: #244B70;
@@ -47,17 +46,13 @@
             width: 100%;
             max-width: 1050px;
             min-height: 560px;
-
             display: grid;
             grid-template-columns: 0.85fr 1.15fr;
-
             background: var(--white);
             border: 1px solid var(--border);
             border-radius: 18px;
             overflow: hidden;
-
             box-shadow: 0 18px 50px rgba(24, 49, 83, 0.09);
-
             animation: appear 0.6s ease;
         }
 
@@ -196,16 +191,12 @@
             width: 100%;
             height: 46px;
             padding: 0 13px;
-
             border: 1px solid var(--border);
             border-radius: 6px;
-
             background: white;
             outline: none;
-
             color: var(--text);
             font-size: 12px;
-
             transition: 0.25s;
         }
 
@@ -233,11 +224,9 @@
             right: 13px;
             top: 50%;
             transform: translateY(-50%);
-
             border: none;
             background: none;
             color: var(--blue);
-
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
@@ -295,17 +284,13 @@
         .login-btn {
             width: 100%;
             height: 46px;
-
             background: var(--blue);
             color: white;
-
             border: none;
             border-radius: 6px;
-
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.6px;
-
             cursor: pointer;
             transition: 0.3s;
         }
@@ -344,20 +329,16 @@
         .google-btn {
             width: 100%;
             height: 46px;
-
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 11px;
-
             background: #FFFFFF;
             border: 1px solid var(--border);
             border-radius: 6px;
-
             color: #334155;
             font-size: 12px;
             font-weight: 600;
-
             cursor: pointer;
             transition: 0.25s;
         }
@@ -391,6 +372,37 @@
 
         .form-message.info {
             display: block;
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #ECFDF5;
+            color: #047857;
+        }
+
+        /* DJANGO MESSAGES */
+
+        .django-message {
+            font-size: 11px;
+            line-height: 1.6;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .django-message.error {
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .django-message.success {
+            background: #ECFDF5;
+            color: #047857;
+        }
+
+        .django-message.info {
             background: #EFF6FF;
             color: #1D4ED8;
         }
@@ -444,7 +456,6 @@
         /* RESPONSIVE */
 
         @media(max-width: 800px) {
-
             .login-wrapper {
                 max-width: 520px;
                 grid-template-columns: 1fr;
@@ -476,7 +487,6 @@
         }
 
         @media(max-width: 450px) {
-
             body {
                 padding: 12px;
             }
@@ -489,9 +499,7 @@
                 font-size: 26px;
             }
         }
-
     </style>
-
 </head>
 
 <body>
@@ -504,7 +512,7 @@
 
             <div class="brand-content">
 
-                <img src="finora-logo.png"
+                <img src="{% static 'images/finora-logo.png' %}"
                      alt="FINORA Logo"
                      class="brand-logo">
 
@@ -550,9 +558,25 @@
             </div>
 
 
+            <!-- DJANGO SUCCESS / ERROR MESSAGES -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="django-message {{ message.tags }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
             <!-- LOGIN FORM -->
 
-            <form id="loginForm" novalidate>
+            <form id="loginForm"
+                  method="POST"
+                  action="{% url 'login' %}"
+                  novalidate>
+
+                {% csrf_token %}
 
 
                 <!-- EMAIL -->
@@ -568,7 +592,7 @@
                                name="email"
                                placeholder="Enter your email address"
                                autocomplete="username"
-                               maxlength="254"
+                               maxlength="150"
                                required>
 
                     </div>
@@ -599,9 +623,7 @@
                         <button type="button"
                                 class="toggle-password"
                                 id="togglePassword">
-
                             Show
-
                         </button>
 
                     </div>
@@ -629,7 +651,7 @@
 
                     </label>
 
-                    <a href="forgot-password.html" class="forgot-link">
+                    <a href="{% url 'forgot_password' %}" class="forgot-link">
                         Forgot Password?
                     </a>
 
@@ -641,9 +663,7 @@
                 <button type="submit"
                         class="login-btn"
                         id="loginButton">
-
                     SIGN IN
-
                 </button>
 
 
@@ -683,7 +703,7 @@
                 </button>
 
 
-                <!-- STATUS MESSAGE -->
+                <!-- CLIENT-SIDE STATUS MESSAGE -->
 
                 <div class="form-message"
                      id="formMessage"
@@ -699,7 +719,7 @@
 
                 Don't have an account?
 
-                <a href="signup.html">
+                <a href="{% url 'signup' %}">
                     Create Account
                 </a>
 
@@ -708,7 +728,7 @@
 
             <!-- BACK -->
 
-            <a href="welcome.html" class="back-link">
+            <a href="{% url 'welcome' %}" class="back-link">
                 ← Back to Welcome Page
             </a>
 
@@ -779,11 +799,9 @@
         }
 
 
-        // LOGIN VALIDATION
+        // LOGIN VALIDATION AND DJANGO FORM SUBMISSION
 
         loginForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
 
             clearErrors();
 
@@ -821,7 +839,11 @@
             }
 
 
+            // STOP SUBMISSION IF INPUTS ARE INVALID
+
             if (!valid) {
+
+                event.preventDefault();
 
                 formMessage.textContent =
                     "Please check your email and password.";
@@ -833,32 +855,15 @@
             }
 
 
-            /*
-                FRONTEND ONLY.
-
-                Actual authentication will be connected
-                through Django authentication.
-            */
+            // VALID FORM: ALLOW DJANGO TO RECEIVE THE POST REQUEST
 
             loginButton.disabled = true;
             loginButton.textContent = "PLEASE WAIT...";
 
-            setTimeout(function() {
-
-                loginButton.disabled = false;
-                loginButton.textContent = "SIGN IN";
-
-                formMessage.textContent =
-                    "Login validation successful. Django authentication is not connected yet.";
-
-                formMessage.className = "form-message info";
-
-            }, 800);
-
         });
 
 
-        // GOOGLE SIGN IN
+        // GOOGLE SIGN IN PLACEHOLDER
 
         googleButton.addEventListener("click", function() {
 
@@ -869,9 +874,7 @@
 
         });
 
-
     </script>
 
 </body>
-
 </html>
