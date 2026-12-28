@@ -1,0 +1,401 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | FINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F4F7FB;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 42px 35px;
+            border-radius: 16px;
+            border: 1px solid #DCE4ED;
+            box-shadow: 0 12px 35px rgba(24, 49, 83, 0.07);
+            text-align: center;
+        }
+
+        .logo {
+            width: 115px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #183153;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .email {
+            color: #244B70;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* COUNTDOWN TIMER */
+
+        .timer-container {
+            background: #F4F7FB;
+            border: 1px solid #DCE4ED;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .timer-label {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #otpTimer {
+            font-size: 30px;
+            font-weight: 700;
+            color: #2E9B69;
+            margin: 7px 0;
+            letter-spacing: 2px;
+        }
+
+        #expiryMessage {
+            color: #B42318;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* OTP INPUT */
+
+        .otp-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #DCE4ED;
+            border-radius: 8px;
+            outline: none;
+            font-size: 23px;
+            letter-spacing: 10px;
+            text-align: center;
+            color: #183153;
+            margin-bottom: 20px;
+        }
+
+        .otp-input:focus {
+            border-color: #244B70;
+            box-shadow: 0 0 0 3px rgba(36, 75, 112, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #244B70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #183153;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .resend-button {
+            background: #2E9B69;
+            margin-top: 14px;
+        }
+
+        .resend-button:hover:not(:disabled) {
+            background: #247B53;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .message {
+            padding: 11px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 8px;
+            background: #FFF1F0;
+            color: #B42318;
+        }
+
+        .message.success {
+            background: #EAF7F0;
+            color: #247B53;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #64748B;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #244B70;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 35px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- FINORA LOGO -->
+
+        <img src="{% static 'images/finora-logo.png' %}"
+             alt="FINORA Logo"
+             class="logo">
+
+        <h1>Verify Your Email</h1>
+
+        <p class="description">
+            We've sent a 6-digit verification code to
+            <span class="email">{{ email }}</span>.
+            Enter the code below to complete your registration.
+        </p>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {% if 'success' in message.tags %}success{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- OTP COUNTDOWN -->
+
+        <div class="timer-container">
+
+            <p class="timer-label">Your OTP expires in</p>
+
+            <div id="otpTimer">05:00</div>
+
+            <p id="expiryMessage"></p>
+
+        </div>
+
+
+        <!-- OTP VERIFICATION FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="otp"
+                id="otpInput"
+                class="otp-input"
+                placeholder="000000"
+                maxlength="6"
+                minlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+                autofocus
+                aria-label="Six-digit verification code"
+            >
+
+            <button type="submit" id="verifyButton">
+                VERIFY EMAIL
+            </button>
+
+        </form>
+
+
+        <!-- RESEND OTP FORM -->
+
+        <form method="POST" action="{% url 'resend_email_otp' %}">
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="resend-button"
+                id="resendButton"
+            >
+                RESEND OTP
+            </button>
+
+<p id="resendTimer" style="
+    color: #64748B;
+    font-size: 12px;
+    margin-top: 10px;
+">
+    You can request a new OTP shortly.
+</p>
+
+</form>
+
+
+<!-- BACK TO SIGNUP -->
+
+        <!-- BACK TO SIGNUP -->
+
+        <a href="{% url 'signup' %}" class="back-link">
+            Back to Sign Up
+        </a>
+
+    </div>
+
+
+    <!-- COUNTDOWN JAVASCRIPT -->
+
+    <script>
+    // =================================
+    // OTP EXPIRY COUNTDOWN (5 MINUTES)
+    // =================================
+
+    const expiryTime = new Date(
+        "{{ expires_at|escapejs }}"
+    ).getTime();
+
+    const timerDisplay = document.getElementById("otpTimer");
+    const expiryMessage = document.getElementById("expiryMessage");
+    const otpInput = document.getElementById("otpInput");
+    const verifyButton = document.getElementById("verifyButton");
+
+    function updateOTPTimer() {
+
+        const remainingTime = expiryTime - Date.now();
+
+        if (remainingTime <= 0) {
+
+            timerDisplay.textContent = "00:00";
+            timerDisplay.style.color = "#B42318";
+
+            expiryMessage.textContent = "Your OTP has expired.";
+
+            otpInput.disabled = true;
+            verifyButton.disabled = true;
+
+            return false;
+        }
+
+        const minutes = Math.floor(remainingTime / 60000);
+        const seconds = Math.floor((remainingTime % 60000) / 1000);
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, '0') + ":" +
+            String(seconds).padStart(2, '0');
+
+        return true;
+    }
+
+    updateOTPTimer();
+
+    const otpCountdown = setInterval(function() {
+
+        if (!updateOTPTimer()) {
+            clearInterval(otpCountdown);
+        }
+
+    }, 1000);
+
+
+    // =================================
+    // RESEND OTP COUNTDOWN (30 SECONDS)
+    // =================================
+
+    const resendButton = document.getElementById("resendButton");
+    const resendTimer = document.getElementById("resendTimer");
+
+    let resendSeconds = Number("{{ resend_wait_seconds|default:0 }}");
+
+    function updateResendTimer() {
+
+        if (resendSeconds > 0) {
+
+            resendButton.disabled = true;
+
+            resendButton.textContent = "PLEASE WAIT";
+
+            resendTimer.textContent =
+                "You can request a new OTP in " +
+                resendSeconds + " seconds.";
+
+            resendSeconds--;
+
+        } else {
+
+            resendButton.disabled = false;
+
+            resendButton.textContent = "RESEND OTP";
+
+            resendTimer.textContent =
+                "You can request a new OTP now.";
+
+        }
+    }
+
+    updateResendTimer();
+
+    setInterval(updateResendTimer, 1000);
+
+
+    // =================================
+    // OTP INPUT: NUMBERS ONLY
+    // =================================
+
+    otpInput.addEventListener("input", function() {
+
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+
+    });
+
+</script>
+</body>
+</html>

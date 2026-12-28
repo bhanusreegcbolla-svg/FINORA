@@ -865,15 +865,16 @@
 
         // GOOGLE SIGN IN PLACEHOLDER
 
-        googleButton.addEventListener("click", function() {
+       // GOOGLE SIGN IN
 
-            formMessage.textContent =
-                "Google Sign In will be available after Google OAuth integration.";
+googleButton.addEventListener("click", function() {
 
-            formMessage.className = "form-message info";
+    googleButton.disabled = true;
+    googleButton.textContent = "CONNECTING TO GOOGLE...";
 
-        });
+    window.location.href = "{% url 'google_login' %}";
 
+});
     </script>
 
 </body>

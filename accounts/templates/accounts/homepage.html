@@ -1,0 +1,1302 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINORA | Your Financial Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #244B3E;
+            --forest-dark: #19392F;
+            --sage: #789B87;
+            --sage-light: #EAF0E9;
+
+            --blue: #6686AD;
+            --blue-light: #EDF2F8;
+
+            --cream: #F8F7F1;
+            --white: #FFFFFF;
+            --text: #34443D;
+            --muted: #87918A;
+            --border: #E9ECE6;
+            --gold: #C6A66B;
+
+            --sidebar-width: 255px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-width);
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            padding: 25px 17px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: width .3s ease, transform .3s ease;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7px 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .brand img {
+            width: 39px;
+            height: 39px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--forest);
+        }
+
+        .collapse-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            border-radius: 9px;
+            color: var(--forest);
+            cursor: pointer;
+            font-size: 19px;
+            transition: .2s;
+        }
+
+        .collapse-btn:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .nav-section {
+            margin-top: 27px;
+        }
+
+        .nav-heading {
+            padding: 0 12px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #A0AAA2;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: #707D74;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background .2s, color .2s, transform .2s;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .nav-link:hover {
+            color: var(--forest);
+            background: #F1F5F0;
+            transform: translateX(3px);
+        }
+
+        .nav-link.active {
+            color: var(--forest);
+            background: var(--sage-light);
+        }
+
+        .nav-icon {
+            width: 21px;
+            min-width: 21px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .logout-link {
+            color: #AD6D66;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .logout-link:hover {
+            color: #9A4F48;
+            background: #FBF0EE;
+        }
+
+        /* COLLAPSED SIDEBAR */
+
+        .sidebar.collapsed {
+            width: 82px;
+        }
+
+        .sidebar.collapsed .brand-name,
+        .sidebar.collapsed .nav-heading,
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+
+        .sidebar.collapsed .brand-row {
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 13px 5px;
+        }
+
+        /* MAIN AREA */
+
+        .main-area {
+            margin-left: var(--sidebar-width);
+            padding: 0 42px 30px;
+            min-height: 100vh;
+            transition: margin-left .3s ease;
+        }
+
+        body.sidebar-collapsed .main-area {
+            margin-left: 82px;
+        }
+
+        /* TOP NAVIGATION */
+
+        .topbar {
+            min-height: 83px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+            animation: appearDown .55s ease both;
+        }
+
+        .topbar-greeting small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .topbar-greeting strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: var(--forest);
+        }
+
+        .quick-access {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #68776D;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .quick-link:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .guide-button {
+            border: 1px solid var(--forest);
+            background: var(--forest);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .guide-button:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome-section {
+            margin-top: 35px;
+            min-height: 355px;
+            padding: 50px 52px;
+            border-radius: 18px;
+            background: #EAF0E9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            animation: reveal .7s ease both;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(36, 75, 62, .10);
+            border-radius: 50%;
+            right: 65px;
+            top: 35px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            color: var(--sage);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 21px;
+        }
+
+        .welcome-content h1 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--forest-dark);
+            font-size: clamp(32px, 4vw, 44px);
+            line-height: 1.23;
+            letter-spacing: -1.3px;
+            margin-bottom: 17px;
+            animation: revealUp .7s .15s both;
+        }
+
+        .welcome-content h1 span {
+            color: var(--sage);
+        }
+
+        .welcome-content p {
+            color: #718078;
+            max-width: 475px;
+            font-size: 13px;
+            line-height: 1.9;
+            animation: revealUp .7s .3s both;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            margin-top: 27px;
+            animation: revealUp .7s .45s both;
+        }
+
+        .primary-button {
+            padding: 13px 19px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--forest);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .primary-button:hover {
+            background: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            border: 1px solid rgba(36, 75, 62, .2);
+            background: transparent;
+            color: var(--forest);
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .secondary-button:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        /* DECORATIVE ILLUSTRATION */
+
+        .welcome-art {
+            position: relative;
+            z-index: 2;
+            width: 270px;
+            height: 240px;
+            flex-shrink: 0;
+            margin-right: 35px;
+            animation: reveal .9s .25s both;
+        }
+
+        .art-ring {
+            position: absolute;
+            width: 195px;
+            height: 195px;
+            border: 1px solid rgba(36, 75, 62, .15);
+            border-radius: 50%;
+            top: 20px;
+            left: 35px;
+        }
+
+        .art-ring::before {
+            content: "";
+            position: absolute;
+            inset: 15px;
+            border: 1px solid rgba(36, 75, 62, .10);
+            border-radius: 50%;
+        }
+
+        .art-panel {
+            position: absolute;
+            top: 55px;
+            left: 65px;
+            width: 160px;
+            height: 125px;
+            background: rgba(255,255,255,.96);
+            border: 1px solid white;
+            border-radius: 13px;
+            padding: 17px;
+            box-shadow: 0 10px 25px rgba(36, 75, 62, .07);
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        .art-panel small {
+            font-size: 9px;
+            letter-spacing: 1.3px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .art-panel h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            color: var(--forest);
+            margin-top: 12px;
+        }
+
+        .art-line {
+            height: 4px;
+            background: #E7ECE6;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .art-line.short {
+            width: 60%;
+            background: #DCE6F1;
+        }
+
+        .art-accent {
+            position: absolute;
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            box-shadow: 0 6px 15px rgba(36, 75, 62, .10);
+        }
+
+        .accent-one {
+            top: 22px;
+            right: 5px;
+            background: var(--blue);
+            color: white;
+        }
+
+        .accent-two {
+            bottom: 19px;
+            left: 20px;
+            background: var(--gold);
+            color: white;
+        }
+
+        /* INTRODUCTION CARDS */
+
+        .section-heading {
+            margin: 40px 0 19px;
+            animation: revealUp .65s .4s both;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            color: var(--forest);
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            min-height: 165px;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+            animation: revealUp .65s both;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: .5s;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: .62s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: .74s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(36, 75, 62, .06);
+            border-color: #D8E2ED;
+        }
+
+        .feature-number {
+            color: var(--blue);
+            font-family: 'Manrope', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--forest);
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* CLOSING MESSAGE */
+
+        .closing-message {
+            margin-top: 24px;
+            padding: 23px 26px;
+            border-left: 3px solid var(--sage);
+            background: #F0F2EC;
+            border-radius: 0 11px 11px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            animation: revealUp .7s .8s both;
+        }
+
+        .closing-message h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            color: var(--forest);
+            margin-bottom: 5px;
+        }
+
+        .closing-message p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .closing-message span {
+            color: var(--blue);
+            font-size: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 25px 0 5px;
+            color: #9AA49C;
+            font-size: 10px;
+        }
+
+        footer a {
+            margin-left: 14px;
+            transition: .2s;
+        }
+
+        footer a:hover {
+            color: var(--blue);
+        }
+
+        /* GUIDE POPUP */
+
+        .guide-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(24, 43, 34, .45);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .guide-overlay.show {
+            display: flex;
+            animation: fadeIn .2s ease;
+        }
+
+        .guide-modal {
+            position: relative;
+            background: white;
+            width: 100%;
+            max-width: 470px;
+            padding: 31px;
+            border-radius: 16px;
+            box-shadow: 0 20px 55px rgba(20, 40, 30, .14);
+            animation: revealUp .3s ease;
+        }
+
+        .guide-close {
+            position: absolute;
+            top: 16px;
+            right: 17px;
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--blue-light);
+            color: var(--forest);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .guide-kicker {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .guide-modal h2 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--forest);
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .guide-modal > p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .guide-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px;
+            margin-top: 11px;
+            border-radius: 10px;
+            background: #F6F7F3;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--blue-light);
+            border-radius: 8px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .guide-step strong {
+            display: block;
+            color: var(--forest);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .guide-step span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .guide-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(13px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes appearDown {
+            from {
+                opacity: 0;
+                transform: translateY(-9px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .main-area {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+
+            .welcome-section {
+                padding: 40px;
+            }
+
+            .welcome-art {
+                margin-right: 0;
+                transform: scale(.9);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-area,
+            body.sidebar-collapsed .main-area {
+                margin-left: 0;
+                padding: 0 17px 20px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .quick-access {
+                width: 100%;
+                justify-content: space-between;
+                gap: 2px;
+            }
+
+            .quick-link {
+                padding: 8px 5px;
+                font-size: 10px;
+            }
+
+            .guide-button {
+                padding: 9px 10px;
+                font-size: 10px;
+            }
+
+            .welcome-section {
+                margin-top: 22px;
+                padding: 32px 25px;
+            }
+
+            .welcome-art {
+                display: none;
+            }
+
+            .welcome-content h1 {
+                font-size: 32px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand-row">
+
+        <a href="{% url 'homepage' %}" class="brand">
+            <img src="{% static 'images/finora-logo.png' %}" alt="FINORA">
+            <span class="brand-name">FINORA</span>
+        </a>
+
+        <button class="collapse-btn" id="collapseBtn"
+                aria-label="Toggle sidebar">
+            ⋯
+        </button>
+
+    </div>
+
+    <div class="nav-section">
+
+        <div class="nav-heading">YOUR FINANCES</div>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">My Money</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">↥</span>
+            <span class="nav-text">Upload Statement</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">◎</span>
+            <span class="nav-text">Budget &amp; Goals</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Reports &amp; Analytics</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">✧</span>
+            <span class="nav-text">Financial Calendar</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span class="nav-text">My Monthly Summary</span>
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <a href="{% url 'contact_support' %}" class="nav-link">
+    <span class="nav-icon">☎</span>
+    <span class="nav-text">Contact Support</span>
+</a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-text">Settings</span>
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="nav-link logout-link">
+                <span class="nav-icon">↪</span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </form>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-area">
+
+    <header class="topbar">
+
+        <div class="topbar-greeting">
+
+            <small>Your personal finance space</small>
+
+            <strong>
+                Welcome back,
+                {{ request.user.first_name|default:request.user.username }}.
+            </strong>
+
+        </div>
+
+        <nav class="quick-access">
+
+            <a href="#" class="quick-link">▦ Dashboard</a>
+
+            <a href="#" class="quick-link">♧ Notifications</a>
+
+            <a href="#" class="quick-link">◉ My Profile</a>
+
+            <button class="guide-button" id="openGuide">
+                ✦ FINORA Guide
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- WELCOME SECTION -->
+
+    <section class="welcome-section">
+
+        <div class="welcome-content">
+
+            <div class="welcome-label">
+                YOUR FINANCIAL JOURNEY STARTS HERE
+            </div>
+
+            <h1>
+                Your Money.<br>
+                Your Goals.<br>
+                <span>Your Future.</span>
+            </h1>
+
+            <p>
+                Welcome to FINORA — a thoughtful space to understand
+                your finances, organise your money and plan for the
+                future. Take control of your financial journey,
+                one step at a time.
+            </p>
+
+            <div class="welcome-actions">
+
+                <button class="primary-button" id="exploreButton">
+                    Explore FINORA →
+                </button>
+
+                <button class="secondary-button" id="welcomeGuide">
+                    Take a quick tour
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="welcome-art">
+
+            <div class="art-ring"></div>
+
+            <div class="art-panel">
+
+                <small>THE FINORA APPROACH</small>
+
+                <h3>Plan. Manage. Grow.</h3>
+
+                <div class="art-line"></div>
+                <div class="art-line short"></div>
+
+            </div>
+
+            <div class="art-accent accent-one">✦</div>
+            <div class="art-accent accent-two">₹</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <h2>A clearer way to manage your money.</h2>
+
+            <p>
+                Everything you need to make more informed financial decisions.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <div class="feature-number">01 / ORGANISE</div>
+
+                <h3>Bring your money together</h3>
+
+                <p>
+                    Organise your financial records, accounts and
+                    transactions in one convenient place.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-number">02 / PLAN</div>
+
+                <h3>Build better financial habits</h3>
+
+                <p>
+                    Set budgets, create savings goals and make
+                    thoughtful decisions about your spending.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-number">03 / UNDERSTAND</div>
+
+                <h3>See the bigger picture</h3>
+
+                <p>
+                    Explore financial reports and insights to
+                    understand your money patterns.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="closing-message">
+
+        <div>
+
+            <h3>
+                Small financial decisions create meaningful progress.
+            </h3>
+
+            <p>
+                Take your time. Explore FINORA at your own pace.
+            </p>
+
+        </div>
+
+        <span>✧</span>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>© 2026 FINORA. All rights reserved.</span>
+
+        <div>
+            <a href="{% url 'terms' %}">Terms &amp; Conditions</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+        </div>
+
+    </footer>
+
+</main>
+
+
+<!-- FINORA GUIDE POPUP -->
+
+<div class="guide-overlay" id="guideOverlay">
+
+    <div class="guide-modal">
+
+        <button class="guide-close" id="closeGuide">&times;</button>
+
+        <div class="guide-kicker">
+            GETTING STARTED WITH FINORA
+        </div>
+
+        <h2>Your journey, made simpler.</h2>
+
+        <p>
+            Here is a quick introduction to the main areas of
+            your personal finance space.
+        </p>
+
+        <div class="guide-step">
+
+            <div class="step-number">01</div>
+
+            <div>
+                <strong>Dashboard</strong>
+
+                <span>
+                    Understand your overall financial position
+                    through your financial overview.
+                </span>
+            </div>
+
+        </div>
+
+        <div class="guide-step">
+
+            <div class="step-number">02</div>
+
+            <div>
+                <strong>My Money &amp; Statements</strong>
+
+                <span>
+                    Organise your accounts and upload bank
+                    statements for analysis.
+                </span>
+            </div>
+
+        </div>
+
+        <div class="guide-step">
+
+            <div class="step-number">03</div>
+
+            <div>
+                <strong>Budget &amp; Goals</strong>
+
+                <span>
+                    Plan your spending and track your savings goals.
+                </span>
+            </div>
+
+        </div>
+
+        <div class="guide-step">
+
+            <div class="step-number">04</div>
+
+            <div>
+                <strong>Reports &amp; Insights</strong>
+
+                <span>
+                    Explore your financial patterns and monthly progress.
+                </span>
+            </div>
+
+        </div>
+
+        <div class="guide-footer">
+
+            <button class="primary-button" id="finishGuide">
+                Got it, let's begin →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // SIDEBAR COLLAPSE
+
+    const sidebar = document.getElementById("sidebar");
+    const collapseBtn = document.getElementById("collapseBtn");
+
+    collapseBtn.addEventListener("click", function () {
+
+        if (window.innerWidth <= 760) {
+
+            sidebar.classList.toggle("mobile-open");
+
+        } else {
+
+            sidebar.classList.toggle("collapsed");
+            document.body.classList.toggle("sidebar-collapsed");
+
+        }
+
+    });
+
+
+    // FINORA GUIDE
+
+    const guideOverlay = document.getElementById("guideOverlay");
+
+    function openGuide() {
+        guideOverlay.classList.add("show");
+    }
+
+    function closeGuide() {
+        guideOverlay.classList.remove("show");
+    }
+
+    document.getElementById("openGuide")
+        .addEventListener("click", openGuide);
+
+    document.getElementById("welcomeGuide")
+        .addEventListener("click", openGuide);
+
+    document.getElementById("closeGuide")
+        .addEventListener("click", closeGuide);
+
+    document.getElementById("finishGuide")
+        .addEventListener("click", closeGuide);
+
+
+    // CLOSE POPUP WHEN CLICKING OUTSIDE
+
+    guideOverlay.addEventListener("click", function(event) {
+
+        if (event.target === guideOverlay) {
+            closeGuide();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closeGuide();
+        }
+
+    });
+
+
+    // EXPLORE BUTTON
+
+    document.getElementById("exploreButton")
+        .addEventListener("click", openGuide);
+
+</script>
+
+</body>
+</html>

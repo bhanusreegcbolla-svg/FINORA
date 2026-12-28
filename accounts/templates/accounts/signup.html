@@ -1,4 +1,5 @@
 {% load static %}
+{% load socialaccount %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -1071,14 +1072,35 @@ form.addEventListener("submit", function (event) {
 });
 
 
-// GOOGLE AUTHENTICATION PLACEHOLDER
+// GOOGLE SIGNUP AUTHENTICATION
 
-googleButton.addEventListener("click", function () {
+googleButton.addEventListener("click", function (event) {
 
-    formMessage.textContent =
-        "Google signup will be available after Google OAuth integration.";
+    event.preventDefault();
 
-    formMessage.className = "form-message info";
+    const csrfToken = document.querySelector(
+        '#signupForm [name=csrfmiddlewaretoken]'
+    ).value;
+
+    const googleForm = document.createElement("form");
+
+    googleForm.method = "POST";
+    googleForm.action = "{% provider_login_url 'google' %}";
+
+    const csrfInput = document.createElement("input");
+
+    csrfInput.type = "hidden";
+    csrfInput.name = "csrfmiddlewaretoken";
+    csrfInput.value = csrfToken;
+
+    googleForm.appendChild(csrfInput);
+
+    document.body.appendChild(googleForm);
+
+    googleButton.disabled = true;
+    googleButton.textContent = "CONNECTING TO GOOGLE...";
+
+    googleForm.submit();
 
 });
       </script>

@@ -1,0 +1,587 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Transactions | FINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --red: #DC5555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main {
+            width: 100%;
+            min-height: 100vh;
+            padding: 35px 5%;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: var(--navy);
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: var(--blue);
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        .count {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 12px;
+            color: var(--muted);
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .type-income {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .type-expense {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 600;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-btn {
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            margin-right: 5px;
+        }
+
+        .edit-btn {
+            background: #EEF3F8;
+            color: var(--navy);
+        }
+
+        .delete-btn {
+            background: #FCEEEE;
+            color: var(--red);
+        }
+
+        .restore-btn {
+            background: #EAF5EF;
+            color: var(--green);
+        }
+
+        .edit-btn:hover {
+            background: #DCE7F1;
+        }
+
+        .delete-btn:hover {
+            background: #F8DDDD;
+        }
+
+        .restore-btn:hover {
+            background: #D8EEE1;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #EAF5EF;
+            color: var(--green);
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            .main {
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <a href="{% url 'homepage' %}" class="brand">
+            <img src="{% static 'images/finora-logo.png' %}" alt="FINORA">
+            FINORA
+        </a>
+
+        <a href="{% url 'transactions:my_money' %}" class="add-btn">
+            ← Back to My Money
+        </a>
+
+    </div>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div>
+            <h1>All Transactions</h1>
+
+            <p class="subtitle">
+                Manage and track your income and expenses.
+            </p>
+        </div>
+
+    </div>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- ACTIVE TRANSACTIONS -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>Transaction History</h2>
+
+            <span class="count">
+                {{ transactions|length }} transactions
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ transaction.description }}
+                        </td>
+
+                        <td>
+                            {{ transaction.category }}
+                        </td>
+
+                        <td>
+
+                            {% if transaction.transaction_type == 'INCOME' %}
+
+                                <span class="type-income">
+                                    Income
+                                </span>
+
+                            {% else %}
+
+                                <span class="type-expense">
+                                    Expense
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ transaction.payment_method|default:"Unknown" }}
+                        </td>
+
+                        <td class="amount">
+                            ₹{{ transaction.amount|floatformat:2 }}
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'transactions:edit_transaction' transaction.id %}"
+                               class="action-btn edit-btn">
+                                Edit
+                            </a>
+
+
+                            <form method="POST"
+                                  action="{% url 'transactions:delete_transaction' transaction.id %}"
+                                  class="delete-form"
+                                  style="display:inline;">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="action-btn delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty">
+                            No transactions found.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENTLY DELETED -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>Recently Deleted</h2>
+
+            <span class="count">
+                {{ deleted_transactions|length }} deleted transactions
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Deleted On</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in deleted_transactions %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ transaction.description }}
+                        </td>
+
+                        <td>
+                            {{ transaction.category }}
+                        </td>
+
+                        <td>
+                            {{ transaction.get_transaction_type_display }}
+                        </td>
+
+                        <td class="amount">
+                            ₹{{ transaction.amount|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {{ transaction.deleted_at|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{% url 'transactions:restore_transaction' transaction.id %}"
+                                  class="restore-form">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="action-btn restore-btn">
+                                    Restore
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty">
+                            No recently deleted transactions.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        © 2026 FINORA. All rights reserved.
+    </footer>
+
+</main>
+
+
+<!-- CONFIRMATION -->
+
+<script>
+
+    document.querySelectorAll('.delete-form').forEach(form => {
+
+        form.addEventListener('submit', function(event) {
+
+            if (!confirm('Are you sure you want to delete this transaction?')) {
+
+                event.preventDefault();
+
+            }
+
+        });
+
+    });
+
+
+    document.querySelectorAll('.restore-form').forEach(form => {
+
+        form.addEventListener('submit', function(event) {
+
+            if (!confirm('Do you want to restore this transaction?')) {
+
+                event.preventDefault();
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1907 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINORA | My Money</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --light-blue: #EEF3F8;
+            --light-green: #F0F8F3;
+            --sidebar-width: 255px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 24px 17px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: .3s;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7px 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .collapse-btn {
+            width: 31px;
+            height: 31px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--background);
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .nav-section {
+            margin-top: 27px;
+        }
+
+        .nav-heading {
+            color: #94A3B8;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 0 12px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: .2s;
+        }
+
+        .nav-link:hover {
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .nav-link.active {
+            background: #EAF0F7;
+            color: var(--navy);
+        }
+
+        .nav-icon {
+            width: 21px;
+            min-width: 21px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .logout-link {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #B45353;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar.collapsed {
+            width: 82px;
+        }
+
+        .sidebar.collapsed .brand-name,
+        .sidebar.collapsed .nav-heading,
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+        }
+
+        .sidebar.collapsed .brand-row {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* MAIN */
+
+        .main-area {
+            margin-left: var(--sidebar-width);
+            padding: 0 42px 30px;
+            min-height: 100vh;
+            transition: .3s;
+        }
+
+        body.sidebar-collapsed .main-area {
+            margin-left: 82px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            min-height: 83px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .greeting small {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .greeting strong {
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .quick-access {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-link {
+            padding: 10px;
+            border-radius: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .quick-link:hover {
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .guide-button {
+            padding: 10px 14px;
+            border: 1px solid var(--blue);
+            background: var(--blue);
+            color: white;
+            border-radius: 7px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* PAGE INTRO */
+
+        .page-intro {
+            margin: 35px 0 30px;
+        }
+
+        .page-label {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin-bottom: 10px;
+        }
+
+        .page-intro h1 {
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .page-intro p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* OVERVIEW */
+
+        .overview-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .month-select {
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--navy);
+            font-size: 11px;
+            outline: none;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 20px;
+            min-height: 140px;
+            transition: .2s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(24,49,83,.06);
+        }
+
+        .clickable-card {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .clickable-card:hover {
+            border-color: #B8C9DA;
+            box-shadow: 0 8px 22px rgba(24,49,83,.08);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 19px;
+        }
+
+        .card-title {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .balance-icon {
+            background: #EAF0F7;
+            color: var(--navy);
+        }
+
+        .income-icon {
+            background: var(--light-green);
+            color: var(--green);
+        }
+
+        .expense-icon {
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .savings-icon {
+            background: #F4F1E9;
+            color: #A7834B;
+        }
+
+        .card-value {
+            color: var(--navy);
+            font-size: clamp(18px, 2vw, 23px);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .card-note {
+            color: #94A3B8;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .clickable-card .card-note {
+            color: var(--blue);
+        }
+
+        /* ACTION BUTTON */
+
+        .action-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 27px;
+        }
+
+        .primary-button {
+            padding: 12px 19px;
+            border: none;
+            border-radius: 7px;
+            background: var(--navy);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-button:hover {
+            background: var(--blue);
+        }
+
+        .secondary-button {
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .secondary-button:hover {
+            background: var(--light-blue);
+        }
+
+        /* RECENT TRANSACTIONS */
+
+        .transactions-section {
+            margin-top: 36px;
+        }
+
+        .transactions-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+            gap: 15px;
+        }
+
+        .transactions-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .transactions-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .view-all {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .table-wrap {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #F1F5F9;
+            color: var(--muted);
+            padding: 15px 18px;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 18px;
+            border-bottom: 1px solid #F1F3F6;
+            font-size: 11px;
+            color: var(--text);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transaction-name {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .transaction-description {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .category-badge {
+            background: #EAF0F7;
+            color: var(--blue);
+            padding: 6px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .amount-income {
+            color: var(--green);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .amount-expense {
+            color: #B45353;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 25px 0 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        footer a {
+            margin-left: 14px;
+        }
+
+        /* MODALS */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(15,31,51,.42);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: rgba(255,255,255,.97);
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 13px;
+            padding: 29px;
+            box-shadow: 0 20px 50px rgba(24,49,83,.16);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 16px;
+            width: 29px;
+            height: 29px;
+            border: none;
+            border-radius: 50%;
+            background: var(--light-blue);
+            color: var(--navy);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .modal-kicker {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin-bottom: 10px;
+        }
+
+        .modal h2 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .modal-description {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: var(--navy);
+                        font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 41px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .form-control:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(36,75,112,.08);
+        }
+
+        textarea.form-control {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .message-box {
+            display: none;
+            padding: 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .message-box.success {
+            display: block;
+            background: var(--light-green);
+            color: #236B49;
+        }
+
+        .message-box.error {
+            display: block;
+            background: #FEF2F2;
+            color: #B45353;
+        }
+
+        /* FIXED SUMMARY BUTTON */
+
+        .summary-button {
+            position: fixed;
+            right: 27px;
+            bottom: 24px;
+            z-index: 200;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 18px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(24,49,83,.18);
+        }
+
+        .summary-button:hover {
+            background: var(--blue);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        .summary-item span {
+            color: var(--muted);
+        }
+
+        .summary-item strong {
+            color: var(--navy);
+            text-align: right;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 760px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-area,
+            body.sidebar-collapsed .main-area {
+                margin-left: 0;
+                padding: 0 17px 20px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .quick-access {
+                width: 100%;
+                justify-content: space-between;
+                gap: 2px;
+            }
+
+            .quick-link {
+                font-size: 9px;
+                padding: 7px 4px;
+            }
+
+            .guide-button {
+                font-size: 9px;
+                padding: 8px;
+            }
+
+            .overview-grid {
+                gap: 10px;
+            }
+
+            .overview-card {
+                padding: 14px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .modal {
+                padding: 25px 19px;
+            }
+
+            footer {
+                flex-direction: column;
+                padding-bottom: 65px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand-row">
+
+        <a href="{% url 'homepage' %}" class="brand">
+
+            <img src="{% static 'images/finora-logo.png' %}" alt="FINORA">
+
+            <span class="brand-name">FINORA</span>
+
+        </a>
+
+        <button class="collapse-btn" id="collapseBtn" type="button">☰</button>
+
+    </div>
+
+
+    <div class="nav-section">
+
+        <div class="nav-heading">YOUR FINANCES</div>
+
+        <a href="{% url 'transactions:my_money' %}" class="nav-link active">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">My Money</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">↥</span>
+            <span class="nav-text">Upload Statement</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">◎</span>
+            <span class="nav-text">Budget &amp; Goals</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Reports &amp; Analytics</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">✧</span>
+            <span class="nav-text">Financial Calendar</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span class="nav-text">My Monthly Summary</span>
+        </a>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="{% url 'contact_support' %}" class="nav-link">
+            <span class="nav-icon">☎</span>
+            <span class="nav-text">Contact Support</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-text">Settings</span>
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="nav-link logout-link">
+                <span class="nav-icon">↪</span>
+                <span class="nav-text">Logout</span>
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-area">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="greeting">
+
+            <small>Your personal finance space</small>
+
+            <strong>
+                Welcome back,
+                {{ request.user.first_name|default:request.user.username }}.
+            </strong>
+
+        </div>
+
+
+        <nav class="quick-access">
+
+            <a href="{% url 'homepage' %}" class="quick-link">
+                Dashboard
+            </a>
+
+            <a href="#" class="quick-link">
+                Notifications
+            </a>
+
+            <a href="#" class="quick-link">
+                My Profile
+            </a>
+
+            <button class="guide-button" id="openGuide" type="button">
+                FINORA Guide
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="page-intro">
+
+        <div class="page-label">YOUR FINANCES</div>
+
+        <h1>My Money</h1>
+
+        <p>
+            Manage your income, expenses and savings in one place.
+            Understand your financial activity and stay organised.
+        </p>
+
+    </section>
+
+
+    <!-- FINANCIAL OVERVIEW -->
+
+    <section>
+
+        <div class="overview-heading">
+
+            <div class="section-heading">
+
+                <h2>Financial Overview</h2>
+
+                <p>A quick look at your financial position.</p>
+
+            </div>
+
+
+            <form method="GET" id="monthForm">
+
+                <select name="month" id="monthSelect" class="month-select">
+
+                    {% for option in month_options %}
+
+                        <option value="{{ option.value }}"
+                            {% if selected_month == option.value %}selected{% endif %}>
+
+                            {{ option.label }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </form>
+
+        </div>
+
+
+        <div class="overview-grid">
+
+
+            <!-- TOTAL BALANCE -->
+
+            <article class="overview-card">
+
+                <div class="card-top">
+
+                    <span class="card-title">Monthly Net Balance</span>
+
+                    <span class="card-icon balance-icon">₹</span>
+
+                </div>
+
+                <div class="card-value">
+                    ₹{{ total_balance|floatformat:2 }}
+                </div>
+
+                <div class="card-note">
+                    Monthly income minus monthly expenses
+                </div>
+
+            </article>
+
+
+            <!-- TOTAL INCOME -->
+
+            <a href="{% url 'transactions:income_details' %}?month={{ selected_month }}"
+               class="overview-card clickable-card">
+
+                <div class="card-top">
+
+                    <span class="card-title">Total Income</span>
+
+                    <span class="card-icon income-icon">↗</span>
+
+                </div>
+
+                <div class="card-value">
+                    ₹{{ total_income|floatformat:2 }}
+                </div>
+
+                <div class="card-note">
+                    View income breakdown →
+                </div>
+
+            </a>
+
+
+            <!-- TOTAL EXPENSES -->
+
+            <a href="{% url 'transactions:expense_details' %}?month={{ selected_month }}"
+               class="overview-card clickable-card">
+
+                <div class="card-top">
+
+                    <span class="card-title">Total Expenses</span>
+
+                    <span class="card-icon expense-icon">↘</span>
+
+                </div>
+
+                <div class="card-value">
+                    ₹{{ total_expenses|floatformat:2 }}
+                </div>
+
+                <div class="card-note">
+                    View expense breakdown →
+                </div>
+
+            </a>
+
+
+            <!-- PAYMENT METHODS -->
+
+            <a href="{% url 'transactions:payment_details' %}?month={{ selected_month }}"
+               class="overview-card clickable-card">
+
+                <div class="card-top">
+
+                    <span class="card-title">Payment Methods</span>
+
+                    <span class="card-icon savings-icon">▤</span>
+
+                </div>
+
+                <div class="card-value">
+                    View Breakdown
+                </div>
+
+                <div class="card-note">
+                    UPI, Cash, Card and Bank Transfer →
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD TRANSACTION BUTTON: ONLY ONCE -->
+
+    <div class="action-row">
+
+        <button class="primary-button" id="openTransaction" type="button">
+            + Add Transaction
+        </button>
+
+    </div>
+
+
+    <!-- RECENT TRANSACTIONS -->
+
+    <section class="transactions-section">
+
+        <div class="transactions-heading">
+
+            <div>
+
+                <h2>Recent Transactions</h2>
+
+                <p>Your latest financial activity.</p>
+
+            </div>
+
+            <a href="{% url 'transactions:transaction_list' %}"
+               class="view-all">
+
+                View All Transactions →
+
+            </a>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Transaction</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in recent_transactions %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="transaction-name">
+                                    {{ transaction.description|truncatechars:35 }}
+                                </div>
+
+                                {% if transaction.notes %}
+
+                                    <div class="transaction-description">
+                                        {{ transaction.notes|truncatechars:55 }}
+                                    </div>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="category-badge">
+                                    {{ transaction.category }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                {{ transaction.date|date:"d M Y" }}
+                            </td>
+
+
+                            <td>
+                                {{ transaction.payment_method|default:"Unknown" }}
+                            </td>
+
+
+                            <td>
+
+                                {% if transaction.transaction_type == 'INCOME' %}
+
+                                    <span class="amount-income">
+                                        + ₹{{ transaction.amount|floatformat:2 }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="amount-expense">
+                                        - ₹{{ transaction.amount|floatformat:2 }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="5">
+
+                                <div class="empty-state">
+
+                                    <h3>No transactions yet</h3>
+
+                                    <p>
+                                        Your income and expenses will appear here
+                                        once you add your first transaction.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>© 2026 FINORA. All rights reserved.</span>
+
+        <div>
+
+            <a href="{% url 'terms' %}">
+                Terms &amp; Conditions
+            </a>
+
+            <a href="{% url 'privacy' %}">
+                Privacy Policy
+            </a>
+
+        </div>
+
+    </footer>
+
+</main>
+<!-- ADD TRANSACTION POPUP -->
+
+<div class="modal-overlay" id="transactionOverlay">
+
+    <div class="modal">
+
+        <button class="modal-close" id="closeTransaction" type="button">
+            &times;
+        </button>
+
+        <div class="modal-kicker">MANAGE YOUR FINANCES</div>
+
+        <h2>Add Transaction</h2>
+
+        <p class="modal-description">
+            Record your income or expenses to keep your financial
+            information organised.
+        </p>
+
+        <div class="message-box" id="formMessage"></div>
+
+        <form id="transactionForm"
+              method="POST"
+              action="{% url 'transactions:add_transaction' %}">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="transaction_type">
+                        Transaction Type *
+                    </label>
+
+                    <select class="form-control"
+                            id="transaction_type"
+                            name="transaction_type"
+                            required>
+
+                        <option value="">Select Type</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">Amount (₹) *</label>
+
+                    <input class="form-control"
+                           type="number"
+                           id="amount"
+                           name="amount"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="Enter amount"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">Category *</label>
+
+                    <select class="form-control"
+                            id="category"
+                            name="category"
+                            required>
+
+                        <option value="">
+                            Select transaction type first
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="date">Transaction Date *</label>
+
+                    <input class="form-control"
+                           type="date"
+                           id="date"
+                           name="date"
+                           required>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label for="description">Description *</label>
+
+                    <textarea class="form-control"
+                              id="description"
+                              name="description"
+                              placeholder="What did you purchase or receive?"
+                              required></textarea>
+
+                    <span class="form-hint">
+                        Example: Purchased groceries for the week.
+                    </span>
+
+                    <span class="form-hint" id="categorySuggestion"></span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="payment_method">Payment Method</label>
+
+                    <select class="form-control"
+                            id="payment_method"
+                            name="payment_method">
+
+                        <option value="">Not specified</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="notes">Additional Notes</label>
+
+                    <input class="form-control"
+                           type="text"
+                           id="notes"
+                           name="notes"
+                           placeholder="Optional notes">
+
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelTransaction">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="saveTransaction">
+                    Save Transaction
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- FIXED SUMMARY BUTTON -->
+
+<button class="summary-button" id="openSummary" type="button">
+    ✧ My Summary
+</button>
+
+
+<!-- SUMMARY POPUP -->
+
+<div class="modal-overlay" id="summaryOverlay">
+
+    <div class="modal">
+
+        <button class="modal-close" id="closeSummary" type="button">
+            &times;
+        </button>
+
+        <div class="modal-kicker">YOUR FINANCIAL SNAPSHOT</div>
+
+        <h2>My Money Summary</h2>
+
+        <p class="modal-description">
+            A quick overview of your financial activity.
+        </p>
+
+        <div class="summary-item">
+            <span>Total Income</span>
+            <strong>₹{{ total_income|floatformat:2 }}</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Total Expenses</span>
+            <strong>₹{{ total_expenses|floatformat:2 }}</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Net Savings</span>
+            <strong>₹{{ net_savings|floatformat:2 }}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FINORA GUIDE -->
+
+<div class="modal-overlay" id="guideOverlay">
+
+    <div class="modal">
+
+        <button class="modal-close" id="closeGuide" type="button">
+            &times;
+        </button>
+
+        <div class="modal-kicker">FINORA GUIDE</div>
+
+        <h2>Welcome to My Money</h2>
+
+        <p class="modal-description">
+            Your personal space to understand and manage your finances.
+        </p>
+
+        <div class="summary-item">
+            <span>01. Financial Overview</span>
+            <strong>View your balance</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>02. Transactions</span>
+            <strong>Record income and expenses</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>03. Income &amp; Expenses</span>
+            <strong>Explore category breakdowns</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>04. Payment Methods</span>
+            <strong>Understand payment activity</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // SIDEBAR
+
+    const sidebar = document.getElementById("sidebar");
+
+    document.getElementById("collapseBtn").addEventListener("click", function () {
+
+        if (window.innerWidth <= 760) {
+
+            sidebar.classList.toggle("mobile-open");
+
+        } else {
+
+            sidebar.classList.toggle("collapsed");
+
+            document.body.classList.toggle("sidebar-collapsed");
+
+        }
+
+    });
+
+
+    // MONTH FILTER
+
+    document.getElementById("monthSelect").addEventListener("change", function () {
+
+        document.getElementById("monthForm").submit();
+
+    });
+
+
+    // TRANSACTION MODAL
+
+    const transactionOverlay = document.getElementById("transactionOverlay");
+
+    function openTransactionModal() {
+
+        transactionOverlay.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    function closeTransactionModal() {
+
+        transactionOverlay.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+    document.getElementById("openTransaction").addEventListener("click", openTransactionModal);
+
+    document.getElementById("closeTransaction").addEventListener("click", closeTransactionModal);
+
+    document.getElementById("cancelTransaction").addEventListener("click", closeTransactionModal);
+
+    transactionOverlay.addEventListener("click", function (event) {
+
+        if (event.target === transactionOverlay) {
+
+            closeTransactionModal();
+
+        }
+
+    });
+
+
+    // CATEGORY OPTIONS
+
+    const typeSelect = document.getElementById("transaction_type");
+
+    const categorySelect = document.getElementById("category");
+
+    const expenseCategories = [
+        "Food",
+        "Shopping",
+        "Health",
+        "Bills & Payments",
+        "Travel & Transport",
+        "Other"
+    ];
+
+    const incomeCategories = [
+        "Salary",
+        "Business & Work",
+        "Investments",
+        "Other Income"
+    ];
+
+    function updateCategories() {
+
+        categorySelect.innerHTML =
+            '<option value="">Select Category</option>';
+
+        let categories = [];
+
+        if (typeSelect.value === "EXPENSE") {
+
+            categories = expenseCategories;
+
+        }
+
+        if (typeSelect.value === "INCOME") {
+
+            categories = incomeCategories;
+
+        }
+
+        categories.forEach(function (category) {
+
+            const option = document.createElement("option");
+
+            option.value = category;
+
+            option.textContent = category;
+
+            categorySelect.appendChild(option);
+
+        });
+
+        document.getElementById("categorySuggestion").textContent = "";
+
+    }
+
+    typeSelect.addEventListener("change", updateCategories);
+
+
+    // BASIC CATEGORY SUGGESTIONS
+
+    document.getElementById("description").addEventListener("input", function () {
+
+        const text = this.value.toLowerCase();
+
+        let suggestion = "";
+
+        if (typeSelect.value === "EXPENSE") {
+
+            if (/grocery|vegetable|rice|milk|food|restaurant|lunch|dinner/.test(text)) {
+
+                suggestion = "Food";
+
+            } else if (/shirt|dress|shoes|shopping/.test(text)) {
+
+                suggestion = "Shopping";
+
+            } else if (/doctor|medicine|hospital|health|pharmacy/.test(text)) {
+
+                suggestion = "Health";
+
+            } else if (/electricity|water bill|rent|recharge|internet/.test(text)) {
+
+                suggestion = "Bills & Payments";
+
+            } else if (/bus|train|flight|petrol|fuel|travel|taxi/.test(text)) {
+
+                suggestion = "Travel & Transport";
+
+            }
+
+        }
+
+        if (typeSelect.value === "INCOME") {
+
+            if (/salary|monthly pay|payroll/.test(text)) {
+
+                suggestion = "Salary";
+
+            } else if (/business|client|freelance|work payment/.test(text)) {
+
+                suggestion = "Business & Work";
+
+            } else if (/investment|dividend|interest/.test(text)) {
+
+                suggestion = "Investments";
+
+            } else if (/income|received|gift|refund/.test(text)) {
+
+                suggestion = "Other Income";
+
+            }
+
+        }
+
+        document.getElementById("categorySuggestion").textContent =
+            suggestion ? "Suggested category: " + suggestion : "";
+
+    });
+
+
+    // DEFAULT DATE
+
+    document.getElementById("date").value =
+        new Date().toLocaleDateString("en-CA");
+
+
+    // AJAX FORM SUBMISSION
+
+    const transactionForm = document.getElementById("transactionForm");
+
+    const saveButton = document.getElementById("saveTransaction");
+
+    const formMessage = document.getElementById("formMessage");
+
+    transactionForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!transactionForm.reportValidity()) return;
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "Saving...";
+
+        formMessage.className = "message-box";
+
+        formMessage.textContent = "";
+
+        try {
+
+            const csrfToken = transactionForm.querySelector(
+                '[name="csrfmiddlewaretoken"]'
+            ).value;
+
+            const response = await fetch(transactionForm.action, {
+
+                method: "POST",
+
+                headers: {
+                    "X-CSRFToken": csrfToken,
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+
+                body: new FormData(transactionForm)
+
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+
+                formMessage.className = "message-box success";
+
+                formMessage.textContent =
+                    result.message || "Transaction saved successfully.";
+
+                setTimeout(function () {
+
+                    window.location.reload();
+
+                }, 700);
+
+            } else {
+
+                let errors = "Please check the information entered.";
+
+                if (result.errors) {
+
+                    errors = Object.entries(result.errors)
+
+                        .map(([field, messages]) =>
+
+                            field + ": " +
+                            messages.map(item => item.message || item).join(", ")
+
+                        )
+
+                        .join(" | ");
+
+                }
+
+                formMessage.className = "message-box error";
+
+                formMessage.textContent = errors;
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            formMessage.className = "message-box error";
+
+            formMessage.textContent =
+                "Unable to save the transaction. Please try again.";
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent = "Save Transaction";
+
+        }
+
+    });
+
+
+    // SUMMARY POPUP
+
+    const summaryOverlay = document.getElementById("summaryOverlay");
+
+    document.getElementById("openSummary").addEventListener("click", function () {
+
+        summaryOverlay.classList.add("show");
+
+    });
+
+    document.getElementById("closeSummary").addEventListener("click", function () {
+
+        summaryOverlay.classList.remove("show");
+
+    });
+
+    summaryOverlay.addEventListener("click", function (event) {
+
+        if (event.target === summaryOverlay) {
+
+            summaryOverlay.classList.remove("show");
+
+        }
+
+    });
+
+
+    // GUIDE POPUP
+
+    const guideOverlay = document.getElementById("guideOverlay");
+
+    document.getElementById("openGuide").addEventListener("click", function () {
+
+        guideOverlay.classList.add("show");
+
+    });
+
+    document.getElementById("closeGuide").addEventListener("click", function () {
+
+        guideOverlay.classList.remove("show");
+
+    });
+
+    guideOverlay.addEventListener("click", function (event) {
+
+        if (event.target === guideOverlay) {
+
+            guideOverlay.classList.remove("show");
+
+        }
+
+    });
+
+
+    // ESCAPE KEY
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeTransactionModal();
+
+            summaryOverlay.classList.remove("show");
+
+            guideOverlay.classList.remove("show");
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

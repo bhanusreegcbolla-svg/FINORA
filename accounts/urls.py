@@ -10,7 +10,26 @@ urlpatterns = [
     path('login/', views.login_page, name='login'),
 
     path('signup/', views.signup_page, name='signup'),
-
+    path(
+    'verify-email-otp/',
+    views.verify_email_otp,
+    name='verify_email_otp'
+),
+    path(
+    'verify_mobile_otp/',
+    views.verify_mobile_otp,
+    name='verify_mobile_otp'
+),
+path(
+    'resend-mobile-otp/',
+    views.resend_mobile_otp,
+    name='resend-mobile-otp'
+),
+    path(
+    'resend-email-otp/',
+    views.resend_email_otp,
+    name='resend_email_otp'
+),
     # FORGOT PASSWORD
     path(
         'forgot-password/',
@@ -56,6 +75,7 @@ urlpatterns = [
     path('privacy/', views.privacy, name='privacy'),
 
     path('mainpage/', views.mainpage, name='mainpage'),
-
+    path('homepage/', views.homepage, name='homepage'),
+    path('contact-support/', views.contact_support, name='contact_support'),
     path('logout/', views.logout_view, name='logout'),
 ]

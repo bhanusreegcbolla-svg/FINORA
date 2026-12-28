@@ -1,25 +1,936 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FINORA | Main Page</title>
+
+    <title>Welcome to FINORA</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #F5F8FC;
+            color: #183153;
+        }
+
+        /* TOP UTILITY BAR */
+
+        .top-bar {
+            background: #10243D;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .top-bar a {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: #72D6A3;
+        }
+
+        /* MAIN NAVIGATION */
+
+        .navbar {
+            min-height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            color: #183153;
+        }
+
+        .logo span {
+            color: #2E9B69;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2E9B69;
+        }
+
+        .logout-btn {
+            background: #183153;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #2E9B69;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #F5F8FC, #EAF2F8);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeUp 1s ease;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            background: #E1F3E9;
+            color: #238456;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 53px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2E9B69;
+        }
+
+        .hero p {
+            color: #64748B;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* ACTION CARDS */
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 45px;
+            flex-wrap: wrap;
+        }
+
+        .action-card {
+            width: 280px;
+            padding: 30px 22px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #DCE4ED;
+            text-decoration: none;
+            color: #183153;
+            transition: 0.35s;
+            box-shadow: 0 8px 25px rgba(24,49,83,0.05);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            border-color: #2E9B69;
+            box-shadow: 0 15px 30px rgba(24,49,83,0.10);
+        }
+
+        .action-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.7;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-weight: 650;
+            color: #2E9B69;
+            font-size: 14px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+            background: white;
+        }
+
+        .section-heading {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #64748B;
+            font-size: 15px;
+            margin-bottom: 45px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 30px 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #2E9B69;
+        }
+
+        .feature-card .icon {
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-it-works {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .step {
+            padding: 25px 15px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #E1F3E9;
+            color: #238456;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 auto 18px;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .step p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM SECTION */
+
+        .bottom-section {
+            background: #183153;
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .bottom-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .bottom-section p {
+            color: #DCE4ED;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .bottom-button {
+            display: inline-block;
+            background: #2E9B69;
+            color: white;
+            text-decoration: none;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-weight: 650;
+            transition: 0.3s;
+        }
+
+        .bottom-button:hover {
+            background: #258457;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10243D;
+            color: #CBD5E1;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #CBD5E1;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* LOGOUT MODAL */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 30, 50, 0.55);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .logout-modal {
+            background: white;
+            width: 100%;
+            max-width: 410px;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            animation: modalAppear 0.3s ease;
+        }
+
+        .logout-icon {
+            width: 65px;
+            height: 65px;
+            background: #FDECEC;
+            color: #D9534F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .logout-modal h2 {
+            margin-bottom: 12px;
+            color: #183153;
+            font-size: 24px;
+        }
+
+        .logout-modal p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .modal-buttons button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .cancel-btn {
+            background: #E8EEF5;
+            color: #183153;
+        }
+
+        .cancel-btn:hover {
+            background: #DCE4ED;
+        }
+
+        .confirm-btn {
+            background: #D9534F;
+            color: white;
+        }
+
+        .confirm-btn:hover {
+            background: #C43D39;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .feature-grid,
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .top-bar {
+                padding: 12px 20px;
+                justify-content: center;
+            }
+
+            .navbar {
+                padding: 20px;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .feature-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 27px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-buttons button {
+                width: 100%;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-    <h1>Welcome to FINORA!</h1>
+    <!-- TOP UTILITY BAR -->
 
-    <p>Your Money. Your Goals. Your Future.</p>
+    <div class="top-bar">
 
-    <h3>Hello, {{ request.user.first_name }}!</h3>
+        <a href="{% url 'faq' %}">
+            Help & FAQ
+        </a>
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
+        <a href="{% url 'contact' %}">
+            Contact Support
+        </a>
+
+    </div>
+
+
+    <!-- MAIN NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            FIN<span>ORA</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'homepage' %}">
+                Home
+            </a>
+
+            <a href="{% url 'homepage' %}?tour=1">
+                FINORA Guide
+            </a>
+
+            <a href="{% url 'about' %}">
+                About Us
+            </a>
+
+            <button type="button"
+                    class="logout-btn"
+                    onclick="openLogoutModal()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="welcome-tag">
+                ✦ Welcome to FINORA
+            </div>
+
+            <h1>
+                Your Money.<br>
+                Your Goals.<br>
+                <span>Your Future.</span>
+            </h1>
+
+            <p>
+                Welcome to FINORA, your personal finance intelligence
+                platform. Understand your spending, organize your money,
+                plan your savings and make smarter financial decisions
+                with everything in one place.
+            </p>
+
+            <div class="actions">
+
+                <!-- GUIDED TOUR -->
+
+                <a href="{% url 'homepage' %}?tour=1"
+                   class="action-card">
+
+                    <div class="action-icon">🧭</div>
+
+                    <h3>Need a Guide?</h3>
+
+                    <p>
+                        New to FINORA? Let us take you through
+                        the features and show you how everything works.
+                    </p>
+
+                    <span class="action-link">
+                        Take a Guided Tour →
+                    </span>
+
+                </a>
+
+
+                <!-- EXPLORE YOURSELF -->
+
+                <a href="{% url 'homepage' %}"
+                   class="action-card">
+
+                    <div class="action-icon">🚀</div>
+
+                    <h3>Explore on Your Own</h3>
+
+                    <p>
+                        Already know what you are looking for?
+                        Start exploring FINORA at your own pace.
+                    </p>
+
+                    <span class="action-link">
+                        Start Exploring →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2 class="section-heading">
+            Everything You Need to Manage Your Money
+        </h2>
+
+        <p class="section-description">
+            FINORA brings your financial activities together
+            in one organized platform.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="icon">💳</div>
+
+                <h3>Manage Your Money</h3>
+
+                <p>
+                    Organize your financial accounts, record income
+                    and expenses, and keep track of transactions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">📊</div>
+
+                <h3>Understand Your Spending</h3>
+
+                <p>
+                    Analyse spending patterns, explore categories
+                    and understand where your money goes.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">🎯</div>
+
+                <h3>Plan Your Future</h3>
+
+                <p>
+                    Create budgets, set savings goals and
+                    monitor your financial progress.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">💡</div>
+
+                <h3>Make Smarter Decisions</h3>
+
+                <p>
+                    Explore meaningful financial insights
+                    and understand your financial habits.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works">
+
+        <h2 class="section-heading">
+            How FINORA Works
+        </h2>
+
+        <p class="section-description">
+            Get started with a few simple steps.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">01</div>
+
+                <h3>Organize</h3>
+
+                <p>
+                    Add your financial accounts and organize
+                    your financial information.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">02</div>
+
+                <h3>Upload</h3>
+
+                <p>
+                    Upload your bank statements or add
+                    transactions manually.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">03</div>
+
+                <h3>Analyse</h3>
+
+                <p>
+                    Understand your income, expenses,
+                    savings and spending patterns.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">04</div>
+
+                <h3>Plan</h3>
+
+                <p>
+                    Set financial goals, manage budgets
+                    and work towards your future.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM SECTION -->
+
+    <section class="bottom-section">
+
+        <h2>Your Financial Journey Starts Here.</h2>
+
+        <p>
+            Take the first step towards understanding and managing your money.
+        </p>
+
+        <a href="{% url 'homepage' %}" class="bottom-button">
+            Explore FINORA →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            © 2026 FINORA. All Rights Reserved.
+        </div>
+
+        <div>
+
+            <a href="{% url 'about' %}">
+                About Us
+            </a>
+
+            <a href="{% url 'contact' %}">
+                Contact Support
+            </a>
+
+            <a href="{% url 'terms' %}">
+                Terms & Conditions
+            </a>
+
+            <a href="{% url 'privacy' %}">
+                Privacy Policy
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- LOGOUT CONFIRMATION POPUP -->
+
+    <div class="modal-overlay" id="logoutModal">
+
+        <div class="logout-modal">
+
+            <div class="logout-icon">
+                ↪
+            </div>
+
+            <h2>Are you sure?</h2>
+
+            <p>
+                Do you really want to log out of FINORA?
+                You will need to log in again to access your account.
+            </p>
+
+            <div class="modal-buttons">
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+
+                <form method="POST" action="{% url 'logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="confirm-btn">
+                        Yes, Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLogoutModal() {
+            document.getElementById("logoutModal").style.display = "flex";
+        }
+
+        function closeLogoutModal() {
+            document.getElementById("logoutModal").style.display = "none";
+        }
+
+        // Close popup when clicking outside
+
+        document.getElementById("logoutModal").addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                closeLogoutModal();
+            }
+
+        });
+
+        // Close popup using Escape key
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeLogoutModal();
+            }
+
+        });
+
+    </script>
 
 </body>
-
 </html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Transaction | FINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4F7FB;
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .edit-container {
+            width: 100%;
+            max-width: 620px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: #183153;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #183153;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #64748B;
+            margin-bottom: 28px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #334155;
+            background: #FFFFFF;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #244B70;
+        }
+
+        .helptext {
+            display: block;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 5px;
+        }
+
+        .errorlist {
+            color: #DC5555;
+            font-size: 12px;
+            margin: 6px 0;
+            list-style: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button, .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .save-btn {
+            background: #183153;
+            color: white;
+            border: none;
+        }
+
+        .save-btn:hover {
+            background: #244B70;
+        }
+
+        .cancel-btn {
+            background: #F1F5F9;
+            color: #334155;
+            border: 1px solid #E2E8F0;
+        }
+
+        @media(max-width: 500px) {
+            .edit-container {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <div class="logo">FINORA</div>
+
+    <h1>Edit Transaction</h1>
+
+    <p class="subtitle">
+        Update your transaction details below.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="buttons">
+
+            <a href="{% url 'transactions:transaction_list' %}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINORA | {{ page_title }}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --light-blue: #EEF3F8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand img {
+            width: 39px;
+            height: 39px;
+            object-fit: contain;
+        }
+
+        .back-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading small {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .total-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .total-card span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .total-card h2 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-top: 10px;
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .filter-row h2 {
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .month-select {
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 7px;
+            color: var(--navy);
+            font-size: 11px;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+
+        .breakdown-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 19px;
+        }
+
+        .breakdown-card h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .breakdown-card strong {
+            display: block;
+            color: var(--blue);
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .breakdown-card p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .progress-track {
+            height: 5px;
+            background: #E9EEF4;
+            border-radius: 10px;
+            margin-top: 13px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 10px;
+        }
+
+        .table-heading {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrap {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: var(--light-blue);
+            padding: 15px;
+            text-align: left;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .category {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .amount {
+            color: var(--navy);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width: 750px) {
+            .breakdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="{% url 'homepage' %}" class="brand">
+        <img src="{% static 'images/finora-logo.png' %}" alt="FINORA">
+        FINORA
+    </a>
+
+    <a href="{% url 'transactions:my_money' %}?month={{ selected_month }}" class="back-link">
+        ← Back to My Money
+    </a>
+
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <small>MY MONEY / DETAILS</small>
+
+        <h1>{{ page_title }}</h1>
+
+        <p>{{ page_description }}</p>
+
+    </section>
+
+    <section class="total-card">
+
+        <span>Total {{ type_label }} for Selected Month</span>
+
+        <h2>₹{{ total_amount|floatformat:2 }}</h2>
+
+    </section>
+
+    <div class="filter-row">
+
+        <h2>{{ breakdown_title }}</h2>
+
+        <form method="GET">
+
+            <select name="month"
+                    class="month-select"
+                    onchange="this.form.submit()">
+
+                {% for option in month_options %}
+
+                    <option value="{{ option.value }}"
+                        {% if selected_month == option.value %}selected{% endif %}>
+                        {{ option.label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+    </div>
+
+    <section class="breakdown-grid">
+
+        {% for item in breakdown %}
+
+            <article class="breakdown-card">
+
+                <h3>{{ item.name }}</h3>
+
+                <strong>₹{{ item.total|floatformat:2 }}</strong>
+
+                <p>
+                    {{ item.count }} transaction{{ item.count|pluralize }}
+                    · {{ item.percentage|floatformat:1 }}%
+                </p>
+
+                <<div class="progress-track">
+    <<div class="progress-fill"
+         style="width: {{ item.percentage }}%;">
+    </div>
+</div>
+</div>
+
+            </article>
+
+        {% empty %}
+
+            <p class="empty-state">No breakdown available.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <h2 class="table-heading">Transaction History</h2>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>{{ transaction.description }}</td>
+
+                        <td class="category">
+                            {{ transaction.category }}
+                        </td>
+
+                        <td>
+                            {{ transaction.date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ transaction.payment_method|default:"Unknown" }}
+                        </td>
+
+                        <td class="amount">
+                            ₹{{ transaction.amount|floatformat:2 }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                No transactions found for this month.
+                            </div>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 FINORA. All rights reserved.
+</footer>
+
+</body>
+</html>
