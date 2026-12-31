@@ -4,12 +4,12 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # Google Authentication
-    path('accounts/', include('allauth.urls')),
-
-    # FINORA Accounts Application
+    # Accounts
     path('', include('accounts.urls')),
 
-    # FINORA Transactions Application
+    # Transactions
     path('', include('transactions.urls')),
+
+    # Monthly Money Story
+    path('', include('monthly_story.urls')),
 ]

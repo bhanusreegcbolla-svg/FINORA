@@ -1,0 +1,1082 @@
+{% load static %}
+
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>FINORA | Monthly Money Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --navy: #183153;
+        --blue: #244B70;
+        --green: #2E9B69;
+        --background: #F4F7FB;
+        --white: #FFFFFF;
+        --text: #334155;
+        --muted: #64748B;
+        --border: #E2E8F0;
+        --light-blue: #EEF3F8;
+        --light-green: #F0F8F3;
+        --sidebar-width: 255px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        font-family: inherit;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: white;
+        border-right: 1px solid var(--border);
+        padding: 24px 17px;
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+        transition: .3s;
+    }
+
+    .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7px 23px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+    }
+
+    .brand-name {
+        color: var(--navy);
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .collapse-btn {
+        width: 31px;
+        height: 31px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--background);
+        color: var(--navy);
+        cursor: pointer;
+    }
+
+    .nav-section {
+        margin-top: 27px;
+    }
+
+    .nav-heading {
+        color: #94A3B8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        padding: 0 12px 12px;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 12px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: .2s;
+        border: none;
+        background: transparent;
+    }
+
+    .nav-link:hover {
+        background: var(--light-blue);
+        color: var(--blue);
+    }
+
+    .nav-link.active {
+        background: #EAF0F7;
+        color: var(--navy);
+    }
+
+    .nav-icon {
+        width: 21px;
+        min-width: 21px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+    }
+
+    .logout-link {
+        width: 100%;
+        color: #B45353;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .sidebar.collapsed {
+        width: 82px;
+    }
+
+    .sidebar.collapsed .brand-name,
+    .sidebar.collapsed .nav-heading,
+    .sidebar.collapsed .nav-text {
+        display: none;
+    }
+
+    .sidebar.collapsed .nav-link {
+        justify-content: center;
+    }
+
+    .sidebar.collapsed .brand-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* MAIN AREA */
+
+    .main-area {
+        margin-left: var(--sidebar-width);
+        padding: 0 42px 30px;
+        min-height: 100vh;
+        transition: .3s;
+    }
+
+    body.sidebar-collapsed .main-area {
+        margin-left: 82px;
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        min-height: 83px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .greeting small {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 5px;
+    }
+
+    .greeting strong {
+        color: var(--navy);
+        font-size: 14px;
+    }
+
+    .quick-access {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .quick-link {
+        padding: 10px;
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .quick-link:hover {
+        background: var(--light-blue);
+        color: var(--blue);
+    }
+
+    .guide-button {
+        padding: 10px 14px;
+        border: 1px solid var(--blue);
+        background: var(--blue);
+        color: white;
+        border-radius: 7px;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    /* PAGE INTRO */
+
+    .page-intro {
+        margin: 35px 0 28px;
+    }
+
+    .page-label {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.7px;
+        margin-bottom: 10px;
+    }
+
+    .page-intro h1 {
+        color: var(--navy);
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .page-intro p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* GENERAL SECTION */
+
+    .section-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 25px;
+        margin-bottom: 23px;
+    }
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+        color: var(--navy);
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .section-heading p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    /* SELECTORS */
+
+    .selector-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .form-control {
+        width: 100%;
+        min-height: 43px;
+        padding: 11px 13px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        outline: none;
+        background: white;
+        color: var(--text);
+        font-size: 12px;
+    }
+
+    .form-control:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(36,75,112,.08);
+    }
+
+    /* STORY MODES */
+
+    .mode-heading {
+        color: var(--navy);
+        font-size: 15px;
+        margin: 26px 0 14px;
+    }
+
+    .mode-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .mode-option {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 17px;
+        cursor: pointer;
+        transition: .2s;
+        background: white;
+    }
+
+    .mode-option:hover {
+        border-color: #A9BCD0;
+        background: #FAFCFE;
+    }
+
+    .mode-option:has(input:checked) {
+        border-color: var(--blue);
+        background: #F3F7FB;
+        box-shadow: 0 0 0 2px rgba(36,75,112,.06);
+    }
+
+    .mode-option input {
+        accent-color: var(--green);
+        margin-right: 7px;
+    }
+
+    .mode-option strong {
+        color: var(--navy);
+        font-size: 12px;
+    }
+
+    .mode-option p {
+        color: var(--muted);
+        font-size: 10px;
+        margin-top: 10px;
+        line-height: 1.7;
+    }
+
+    .mode-icon {
+        display: block;
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    /* BUTTONS */
+
+    .generate-row {
+        margin-top: 23px;
+    }
+
+    .primary-button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        background: var(--navy);
+        color: white;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .primary-button:hover {
+        background: var(--blue);
+    }
+
+    .primary-button:disabled {
+        opacity: .7;
+        cursor: wait;
+    }
+
+    /* MESSAGES */
+
+    .message {
+        padding: 12px 15px;
+        border-radius: 7px;
+        margin-bottom: 16px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .message.success {
+        background: var(--light-green);
+        color: #236B49;
+        border: 1px solid #D6EBDD;
+    }
+
+    .message.error {
+        background: #FEF2F2;
+        color: #B45353;
+        border: 1px solid #F5D5D5;
+    }
+
+    .message.warning {
+        background: #FFF8E8;
+        color: #946B20;
+        border: 1px solid #F3E5BE;
+    }
+
+    /* STORY DISPLAY */
+
+    .story-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .story-top {
+        padding: 23px 27px;
+        background: #F8FAFD;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .story-kicker {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 9px;
+    }
+
+    .story-top h2 {
+        color: var(--navy);
+        font-size: 21px;
+        line-height: 1.4;
+        margin-bottom: 7px;
+    }
+
+    .story-meta {
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .story-body {
+        padding: 27px;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.95;
+        overflow-wrap: anywhere;
+    }
+
+    .story-body p {
+        margin-bottom: 15px;
+    }
+
+    .story-body p:last-child {
+        margin-bottom: 0;
+    }
+
+    .story-body strong {
+        color: var(--navy);
+    }
+
+    .story-end {
+        margin: 0 27px 25px;
+        padding: 17px 19px;
+        background: var(--light-green);
+        border-left: 3px solid var(--green);
+        border-radius: 5px;
+        color: #236B49;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    /* EMPTY STORY */
+
+    .empty-state {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        font-size: 32px;
+        margin-bottom: 13px;
+    }
+
+    .empty-state h3 {
+        color: var(--navy);
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    /* PDF BUTTON */
+
+    .download-section {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 18px;
+    }
+
+    .download-pdf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 19px;
+        background: white;
+        color: var(--navy);
+        border: 1px solid var(--navy);
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .download-pdf-btn:hover {
+        background: var(--navy);
+        color: white;
+    }
+
+    /* FOOTER */
+
+    footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 25px 0 5px;
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    footer a {
+        margin-left: 14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+        .mode-options {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 760px) {
+        .sidebar {
+            transform: translateX(-100%);
+        }
+
+        .sidebar.mobile-open {
+            transform: translateX(0);
+        }
+
+        .main-area,
+        body.sidebar-collapsed .main-area {
+            margin-left: 0;
+            padding: 0 17px 20px;
+        }
+
+        .topbar {
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+
+        .quick-access {
+            width: 100%;
+            justify-content: space-between;
+            gap: 2px;
+        }
+
+        .quick-link {
+            font-size: 9px;
+            padding: 7px 4px;
+        }
+
+        .guide-button {
+            font-size: 9px;
+            padding: 8px;
+        }
+
+        .selector-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-card {
+            padding: 19px;
+        }
+
+        .story-top,
+        .story-body {
+            padding: 20px;
+        }
+
+        .story-end {
+            margin: 0 20px 20px;
+        }
+
+        footer {
+            flex-direction: column;
+            padding-bottom: 20px;
+        }
+    }
+</style>
+
+
+\</head>
+
+\<body>
+
+\<!-- SIDEBAR -->
+
+\<aside class="sidebar" id="sidebar">
+
+
+<div class="brand-row">
+
+    <a href="{% url 'homepage' %}" class="brand">
+
+        <img src="{% static 'images/finora-logo.png' %}" alt="FINORA">
+
+        <span class="brand-name">FINORA</span>
+
+    </a>
+
+    <button class="collapse-btn" id="collapseBtn" type="button">☰</button>
+
+</div>
+
+<div class="nav-section">
+
+    <div class="nav-heading">YOUR FINANCES</div>
+
+    <a href="{% url 'transactions:my_money' %}" class="nav-link">
+        <span class="nav-icon">▦</span>
+        <span class="nav-text">My Money</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">↥</span>
+        <span class="nav-text">Upload Statement</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">◎</span>
+        <span class="nav-text">Budget &amp; Goals</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">▤</span>
+        <span class="nav-text">Reports &amp; Analytics</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">✧</span>
+        <span class="nav-text">Financial Calendar</span>
+    </a>
+
+    <a href="{% url 'monthly_story:monthly_story' %}" class="nav-link active">
+        <span class="nav-icon">▣</span>
+        <span class="nav-text">Monthly Money Story</span>
+    </a>
+
+</div>
+
+<div class="sidebar-bottom">
+
+    <a href="{% url 'contact_support' %}" class="nav-link">
+        <span class="nav-icon">☎</span>
+        <span class="nav-text">Contact Support</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-text">Settings</span>
+    </a>
+
+    <form method="POST" action="{% url 'logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit" class="nav-link logout-link">
+            <span class="nav-icon">↪</span>
+            <span class="nav-text">Logout</span>
+        </button>
+
+    </form>
+
+</div>
+
+
+\</aside>
+
+\<!-- MAIN CONTENT -->
+
+\<main class="main-area">
+
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+    <div class="greeting">
+
+        <small>Your personal finance space</small>
+
+        <strong>
+            Welcome back,
+            {{ request.user.first_name|default:request.user.username }}.
+        </strong>
+
+    </div>
+
+    <nav class="quick-access">
+
+        <a href="{% url 'homepage' %}" class="quick-link">
+            Dashboard
+        </a>
+
+        <a href="#" class="quick-link">
+            Notifications
+        </a>
+
+        <a href="#" class="quick-link">
+            My Profile
+        </a>
+
+        <a href="{% url 'mainpage' %}" class="guide-button">
+            FINORA Guide
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- PAGE INTRODUCTION -->
+
+<section class="page-intro">
+
+    <div class="page-label">YOUR FINANCIAL JOURNEY</div>
+
+    <h1>Monthly Money Story</h1>
+
+    <p>
+        Every month has a story. Discover what your financial journey
+        looked like through your actual income and expenses.
+    </p>
+
+</section>
+
+
+<!-- DJANGO MESSAGES -->
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<!-- STORY GENERATION FORM -->
+
+<section class="section-card">
+
+    <div class="section-heading">
+
+        <h2>Create Your Money Story</h2>
+
+        <p>
+            Select a month and choose how you want your financial
+            journey to be narrated.
+        </p>
+
+    </div>
+
+    <form method="POST" id="storyForm">
+
+        {% csrf_token %}
+
+        <div class="selector-grid">
+
+            <div class="form-group">
+
+                <label for="month">Select Month</label>
+
+                <select name="month" id="month" class="form-control" required>
+
+                    {% for number, name in months %}
+
+                        <option value="{{ number }}"
+                            {% if selected_month == number %}selected{% endif %}>
+
+                            {{ name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="year">Select Year</label>
+
+                <select name="year" id="year" class="form-control" required>
+
+                    {% for year in years %}
+
+                        <option value="{{ year }}"
+                            {% if selected_year == year %}selected{% endif %}>
+
+                            {{ year }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <h3 class="mode-heading">Choose Your Story Mode</h3>
+
+
+        <div class="mode-options">
+
+            <label class="mode-option">
+
+                <span class="mode-icon">😂</span>
+
+                <div>
+                    <input type="radio"
+                           name="story_mode"
+                           value="FUNNY"
+                           {% if selected_mode == 'FUNNY' %}checked{% endif %}>
+
+                    <strong>Funny Mode</strong>
+                </div>
+
+                <p>
+                    A playful and humorous journey through your
+                    monthly financial decisions.
+                </p>
+
+            </label>
+
+
+            <label class="mode-option">
+
+                <span class="mode-icon">🎯</span>
+
+                <div>
+                    <input type="radio"
+                           name="story_mode"
+                           value="REALITY_CHECK"
+                           {% if selected_mode == 'REALITY_CHECK' %}checked{% endif %}>
+
+                    <strong>Reality Check</strong>
+                </div>
+
+                <p>
+                    An honest and practical reflection on your
+                    income, expenses and financial habits.
+                </p>
+
+            </label>
+
+
+            <label class="mode-option">
+
+                <span class="mode-icon">🌱</span>
+
+                <div>
+                    <input type="radio"
+                           name="story_mode"
+                           value="MOTIVATIONAL"
+                           {% if selected_mode == 'MOTIVATIONAL' %}checked{% endif %}>
+
+                    <strong>Motivational Mode</strong>
+                </div>
+
+                <p>
+                    An encouraging story that celebrates genuine
+                    progress and positive financial steps.
+                </p>
+
+            </label>
+
+        </div>
+
+
+        <div class="generate-row">
+
+            <button type="submit"
+                    class="primary-button"
+                    id="generateButton">
+
+                ✦ Generate My Story
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- GENERATED STORY -->
+
+<section>
+
+    {% if generated_story %}
+
+        <div class="story-card">
+
+            <div class="story-top">
+
+                <div class="story-kicker">
+                    YOUR PERSONAL FINANCIAL JOURNEY
+                </div>
+
+                <h2>
+                    Your {{ months|length|yesno:"Monthly,Monthly" }} Money Story
+                </h2>
+
+                <div class="story-meta">
+
+                    {{ selected_month }}/{{ selected_year }}
+                    &nbsp; | &nbsp;
+                    {{ selected_mode|default:"REALITY_CHECK"|title }}
+
+                </div>
+
+            </div>
+
+
+            <div class="story-body">
+
+                {{ generated_story|linebreaks }}
+
+            </div>
+
+
+            <div class="story-end">
+
+                ✦ Your financial journey continues.
+                Every month is another opportunity to understand
+                your money and make informed decisions.
+
+            </div>
+
+        </div>
+
+
+        <div class="download-section">
+
+            <a href="{% url 'monthly_story:download_monthly_story_pdf' %}?month={{ selected_month }}&year={{ selected_year }}&story_mode={{ selected_mode }}"
+               class="download-pdf-btn">
+
+                ↓ Download My Story as PDF
+
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="section-card">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">✧</div>
+
+                <h3>Your Monthly Money Story Awaits</h3>
+
+                <p>
+                    Choose your month, select your preferred
+                    storytelling mode and generate a personalised
+                    story based on your actual financial activity.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <span>© 2026 FINORA. All rights reserved.</span>
+
+    <div>
+
+        <a href="{% url 'terms' %}">
+            Terms &amp; Conditions
+        </a>
+
+        <a href="{% url 'privacy' %}">
+            Privacy Policy
+        </a>
+
+    </div>
+
+</footer>
+
+
+\</main>
+
+\<!-- JAVASCRIPT -->
+
+\<script>      // SIDEBAR COLLAPSE      const sidebar = document.getElementById("sidebar");      document.getElementById("collapseBtn").addEventListener("click", function () {          if (window\.innerWidth <= 760) {              sidebar.classList.toggle("mobile-open");          } else {              sidebar.classList.toggle("collapsed");              document.body.classList.toggle("sidebar-collapsed");          }      });       // GENERATE BUTTON LOADING STATE      const storyForm = document.getElementById("storyForm");      const generateButton = document.getElementById("generateButton");      storyForm.addEventListener("submit", function () {          if (storyForm.reportValidity()) {              generateButton.disabled = true;              generateButton.textContent = "Generating Your Story...";          }      });  \</script>
+
+</body> </html>
