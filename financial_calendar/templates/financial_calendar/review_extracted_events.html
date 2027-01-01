@@ -1,0 +1,458 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINORA | Review Extracted Events</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #183153;
+            --blue: #244B70;
+            --green: #2E9B69;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --light-blue: #EEF3F8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 45px 25px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading span {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .notice {
+            padding: 15px 18px;
+            border: 1px solid #D7E8DC;
+            border-radius: 8px;
+            background: #F0F8F3;
+            color: #236B49;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .event-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .event-header h3 {
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .ai-label {
+            color: var(--green);
+            background: #F0F8F3;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 11px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(36,75,112,.08);
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .action-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cancel-button {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--blue);
+        }
+
+        .save-button {
+            border: none;
+            background: var(--navy);
+            color: white;
+        }
+
+        .save-button:hover {
+            background: var(--blue);
+        }
+
+        @media(max-width: 650px) {
+
+            .page-container {
+                padding: 25px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .event-card {
+                padding: 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- HEADER -->
+
+    <div class="top-section">
+
+        <div class="brand">
+
+            <img src="{% static 'images/finora-logo.png' %}"
+                 alt="FINORA Logo">
+
+            <h2>FINORA</h2>
+
+        </div>
+
+        <a href="{% url 'financial_calendar:financial_calendar' %}"
+           class="back-link">
+            ← Back to Calendar
+        </a>
+
+    </div>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <span>AI DOCUMENT EXTRACTION</span>
+
+        <h1>Review Extracted Events</h1>
+
+        <p>
+            FINORA has identified the following financial events from your
+            document. Review the information and correct anything that
+            needs changing before saving.
+        </p>
+
+    </div>
+
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+
+        <strong>Please review before saving.</strong>
+
+        AI-extracted information may contain mistakes.
+        Check all amounts, dates and categories carefully.
+        Nothing will be added to your Financial Calendar until you confirm.
+
+    </div>
+
+
+    <!-- REVIEW FORM -->
+
+    <form method="POST"
+          action="{% url 'financial_calendar:save_extracted_events' %}">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="event_count"
+               value="{{ events|length }}">
+
+
+        {% for event in events %}
+
+            <div class="event-card">
+
+                <div class="event-header">
+
+                    <h3>Extracted Event {{ forloop.counter }}</h3>
+
+                    <span class="ai-label">AI EXTRACTED</span>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- TITLE -->
+
+                    <div class="form-group full">
+
+                        <label>Event Title *</label>
+
+                        <input type="text"
+                               name="title_{{ forloop.counter0 }}"
+                               value="{{ event.title }}"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+
+                    <!-- EVENT TYPE -->
+
+                    <div class="form-group">
+
+                        <label>Event Type *</label>
+
+                        <select name="event_type_{{ forloop.counter0 }}"
+                                required>
+
+                            <option value="EXPENSE"
+                                {% if event.event_type == 'EXPENSE' %}selected{% endif %}>
+                                Payment
+                            </option>
+
+                            <option value="INCOME"
+                                {% if event.event_type == 'INCOME' %}selected{% endif %}>
+                                Expected Income
+                            </option>
+
+                            <option value="REMINDER"
+                                {% if event.event_type == 'REMINDER' %}selected{% endif %}>
+                                Reminder
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+
+                    <div class="form-group">
+
+                        <label>Amount (₹)</label>
+
+                        <input type="number"
+                               name="amount_{{ forloop.counter0 }}"
+                               value="{{ event.amount|default_if_none:'' }}"
+                               min="0.01"
+                               step="0.01">
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label>Category</label>
+
+                        <input type="text"
+                               name="category_{{ forloop.counter0 }}"
+                               value="{{ event.category }}"
+                               maxlength="100">
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <div class="form-group">
+
+                        <label>Date *</label>
+
+                        <input type="date"
+                               name="due_date_{{ forloop.counter0 }}"
+                               value="{{ event.due_date|default_if_none:'' }}"
+                               required>
+
+                    </div>
+
+
+                    <!-- NOTES -->
+
+                    <div class="form-group full">
+
+                        <label>Additional Notes</label>
+
+                        <textarea name="notes_{{ forloop.counter0 }}">{{ event.notes }}</textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-section">
+
+            <a href="{% url 'financial_calendar:financial_calendar' %}"
+               class="button cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="button save-button">
+                Save to Calendar
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'accounts',
     'transactions',
     'monthly_story',
+    'financial_calendar',
 
     # Django Allauth
     'django.contrib.sites',
